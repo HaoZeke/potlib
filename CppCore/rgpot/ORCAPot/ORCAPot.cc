@@ -462,6 +462,9 @@ ORCAPot::ORCAPot(const ORCAConfig &config)
   if (!ec) {
     fs::create_directories(parent, ec);
   }
+  if (!ec) {
+    parent = fs::canonical(parent, ec);
+  }
   if (ec) {
     throw ORCAError("ORCAPot: scratch directory " + parent.string() + ": " +
                     ec.message());
