@@ -3920,11 +3920,18 @@ if get_option('with_tests')
             timeout: 120,
         )
         if find_program('python3', required: false).found()
+            # python3 is not cross-built, so meson leaves exe_wrapper off
+            # the test command. Pass it as leading words so the script
+            # can spawn the PE under wine (same pattern as
+            # PluginLifetimeTest).
             test(
                 'meam_stress_bench_errors',
                 find_program('python3'),
                 args: [
                     meson.current_source_dir() / 'tests/check_meam_stress_bench.py',
+                ]
+                + exe_wrapper_args
+                + [
                     meam_stress_bench.full_path(),
                 ],
                 kwargs: _rt_kw['meam_stress_bench_errors'],
