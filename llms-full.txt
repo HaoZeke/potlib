@@ -4181,12 +4181,13 @@ count computed and cached results.
 The plugin reads the `OrcaParams` message installed with it.
 This message stores the method at field zero.
 The rgconf `PotentialConfig.orca` interface uses a different wire layout.
-Set `RGPOT_PREFIX` to the rgpot installation prefix and run the encoder in the
-eOn job directory.
+Run the encoder in the eOn job directory. Set the shell variable `prefix`
+to the installation directory containing the schema.
 This example selects a neutral singlet at HF/STO-3G.
 
 ```bash
-capnp encode "$RGPOT_PREFIX/include/rgpot/engine/eon_orca/OrcaParams.capnp" OrcaParams > orca.params <<'EOF'
+prefix=/opt/rgpot
+capnp encode "$prefix/include/rgpot/engine/eon_orca/OrcaParams.capnp" OrcaParams > orca.params <<'EOF'
 (method = "HF", basis = "STO-3G", charge = 0, multiplicity = 1)
 EOF
 ```
@@ -4195,7 +4196,8 @@ In `config.ini`, select the rgpot potential and set `engine_path` to the
 installed plugin.
 The example path assumes a Linux install under `/opt/rgpot`.
 
-```ini
+```bash
+cat > config.ini <<'EOF'
 [Potential]
 potential = rgpot
 
@@ -4203,6 +4205,7 @@ potential = rgpot
 backend = orca
 engine_path = /opt/rgpot/lib/liborca_engine.so
 params_path = orca.params
+EOF
 ```
 
 The plugin looks for the ORCA program in the message's `executable` field, then
@@ -24424,6 +24427,18 @@ void reset();
   from ORCA's own guess.
 - Errors :: none.
 
+#### `rgpot::ORCAPot::setChargeMultiplicity`
+
+```cpp
+void setChargeMultiplicity(int charge, int multiplicity);
+```
+
+- Inputs :: molecular charge and spin multiplicity ($2S+1$).
+- Units :: elementary charges for charge, dimensionless for multiplicity.
+- Outputs :: none. Changing either value clears the stored wavefunction.
+  Supplying the same pair preserves it.
+- Errors :: `std::invalid_argument` if the multiplicity is below one.
+
 #### `rgpot::ORCAPot::config`
 
 ```cpp
@@ -24432,7 +24447,7 @@ void reset();
 
 - Inputs :: none.
 - Units :: as `rgpot::ORCAConfig`.
-- Outputs :: the config the instance was built with.
+- Outputs :: the current config of the instance.
 - Errors :: none.
 
 #### `rgpot::ORCAPot::executablePath`
@@ -41819,6 +41834,9 @@ The pinned LinkCell runtime supports rebuilding periodic neighbour rows from a h
 `meam_stress_bench_errors` runs the bench under a cross file's
 `exe_wrapper`, so a MinGW PE starts under wine instead of raising
 `Exec format error` on a Linux host.
+
+Pass the configured scratch path to ORCA in the child's PWD so shell launchers
+report the same directory as runDirectory() when the path contains symlinks.
 
 ORCAC discovers the versioned macOS library `liborcac.1.dylib` and reports
 the versioned and unversioned fallback names when loading fails.

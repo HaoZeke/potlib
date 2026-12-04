@@ -545,6 +545,19 @@ void reset();
   from ORCA's own guess.
 - Errors :: none.
 
+*** =rgpot::ORCAPot::setChargeMultiplicity=
+
+#+attr_rgpot: signature
+#+begin_src cpp
+void setChargeMultiplicity(int charge, int multiplicity);
+#+end_src
+
+- Inputs :: molecular charge and spin multiplicity ($2S+1$).
+- Units :: elementary charges for charge, dimensionless for multiplicity.
+- Outputs :: none. Changing either value clears the stored wavefunction.
+  Supplying the same pair preserves it.
+- Errors :: =std::invalid_argument= if the multiplicity is below one.
+
 *** =rgpot::ORCAPot::config=
 
 #+attr_rgpot: signature
@@ -554,7 +567,7 @@ void reset();
 
 - Inputs :: none.
 - Units :: as =rgpot::ORCAConfig=.
-- Outputs :: the config the instance was built with.
+- Outputs :: the current config of the instance.
 - Errors :: none.
 
 *** =rgpot::ORCAPot::executablePath=
