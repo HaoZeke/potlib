@@ -272,7 +272,41 @@ def _cmake_tokens(text: str) -> list[str]:
     return tokens
 
 
-def ctest_testfile_commands(build: Path) -> dict[str, list[str]]:
+_CTEST_CONFIG_IF = re.compile(
+    r"^(?:else)?if\(CTEST_CONFIGURATION_TYPE MATCHES \"([^\"]+)\"\)$"
+)
+
+
+def active_generator_configuration(explicit: str | None = None) -> str | None:
+    """Build configuration ctest selected, if any.
+
+    When test_list_parity runs under ``ctest -C Debug``, the child sees
+    ``CMAKE_CONFIG_TYPE`` (and sometimes ``CTEST_CONFIGURATION_TYPE``). A
+    bare invocation (single-config, or no ``-C``) leaves both unset so the
+    checker keeps the historical ``ctest --show-only=json-v1`` command line.
+    """
+    if explicit:
+        return explicit
+    for key in ("CMAKE_CONFIG_TYPE", "CTEST_CONFIGURATION_TYPE"):
+        value = os.environ.get(key, "").strip()
+        if value:
+            return value
+    return None
+
+
+def ctest_testfile_commands(
+    build: Path, configuration: str | None = None
+) -> dict[str, list[str]]:
+    """Parse add_test commands from CTestTestfile.cmake trees.
+
+    Multi-config generators wrap target and genex tests in
+    ``if(CTEST_CONFIGURATION_TYPE MATCHES ...)`` / ``elseif`` / ``else`` /
+    ``endif`` blocks whose ``else`` registers ``NOT_AVAILABLE``. Without a
+    configuration, only unconditional ``add_test`` lines are kept so a bare
+    parse does not collapse every config-specific command to
+    ``NOT_AVAILABLE``. With a configuration, the matching branch supplies the
+    resolved command for unbuilt targets whose JSON ``command`` is missing.
+    """
     commands: dict[str, list[str]] = {}
     pending = [build]
     seen: set[Path] = set()
@@ -284,8 +318,36 @@ def ctest_testfile_commands(build: Path) -> dict[str, list[str]]:
         testfile = directory / "CTestTestfile.cmake"
         if not testfile.is_file():
             continue
+        # Outside a CTEST_CONFIGURATION_TYPE conditional, lines apply.
+        # Inside one, only the branch that matches ``configuration`` applies;
+        # with no configuration the whole conditional is skipped (including
+        # the else() NOT_AVAILABLE arm).
+        recording = True
+        in_config_conditional = False
+        branch_taken = False
         for raw in testfile.read_text(encoding="utf-8", errors="replace").splitlines():
             line = raw.strip()
+            matched = _CTEST_CONFIG_IF.match(line)
+            if matched:
+                in_config_conditional = True
+                if configuration is not None and re.fullmatch(
+                    matched.group(1), configuration
+                ):
+                    branch_taken = True
+                    recording = True
+                else:
+                    recording = False
+                continue
+            if line == "else()" and in_config_conditional:
+                recording = configuration is not None and not branch_taken
+                continue
+            if line == "endif()":
+                in_config_conditional = False
+                branch_taken = False
+                recording = True
+                continue
+            if not recording:
+                continue
             if line.startswith("add_test(") and line.endswith(")"):
                 tokens = _cmake_tokens(line[len("add_test(") : -1])
                 if len(tokens) >= 2:
@@ -296,11 +358,18 @@ def ctest_testfile_commands(build: Path) -> dict[str, list[str]]:
     return commands
 
 
-def cmake_tests(build: Path, ctest: str) -> list[Test]:
+def cmake_tests(
+    build: Path, ctest: str, configuration: str | None = None
+) -> list[Test]:
     ctest = windows_executable(ctest)
     launcher = [sys.executable] if os.name == "nt" and ctest.lower().endswith(".py") else []
+    configuration = active_generator_configuration(configuration)
+    show_only = [*launcher, ctest]
+    if configuration:
+        show_only.extend(["-C", configuration])
+    show_only.append("--show-only=json-v1")
     shown = subprocess.run(
-        [*launcher, ctest, "--show-only=json-v1"],
+        show_only,
         cwd=build,
         check=True,
         capture_output=True,
@@ -308,7 +377,7 @@ def cmake_tests(build: Path, ctest: str) -> list[Test]:
     )
     data = json.loads(shown.stdout)
     graph = data["backtraceGraph"]
-    fallback_commands = ctest_testfile_commands(build)
+    fallback_commands = ctest_testfile_commands(build, configuration)
     tests = []
     for test in data["tests"]:
         # Tests a fetched dependency registers are defined under the build tree.
@@ -318,6 +387,10 @@ def cmake_tests(build: Path, ctest: str) -> list[Test]:
         props = {p["name"]: p["value"] for p in test.get("properties", [])}
         env = dict(item.partition("=")[::2] for item in props.get("ENVIRONMENT", []))
         raw_cmd = test.get("command") or fallback_commands.get(test["name"], [])
+        if raw_cmd == ["NOT_AVAILABLE"]:
+            raw_cmd = fallback_commands.get(test["name"], [])
+            if raw_cmd == ["NOT_AVAILABLE"]:
+                raw_cmd = []
         tests.append(
             Test(
                 name=test["name"],
@@ -677,6 +750,15 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("system", choices=("meson", "cmake", "lint", "selftest"))
     parser.add_argument("rest", nargs="*", metavar="FEATURE=0|1")
     parser.add_argument("--ctest", default="ctest")
+    parser.add_argument(
+        "--config",
+        default=None,
+        help=(
+            "CMake multi-config build configuration to pass as ctest -C. "
+            "Defaults to CMAKE_CONFIG_TYPE / CTEST_CONFIGURATION_TYPE when "
+            "test_list_parity runs under ctest -C."
+        ),
+    )
     parser.add_argument("--list", type=Path, default=os.environ.get("RGPOT_TEST_LIST"))
     parser.add_argument("--exe-wrapper", action="append", default=[], metavar="WORD")
     return parser
@@ -938,7 +1020,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.system == "meson":
             tests = meson_tests(args.build)
         else:
-            tests = cmake_tests(args.build, args.ctest)
+            tests = cmake_tests(args.build, args.ctest, args.config)
         coverage = build_is_coverage(args.system, args.build)
         problems += compare(entries, tests, features, args.system, args.build, coverage)
         if args.list:
