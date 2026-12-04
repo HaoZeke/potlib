@@ -37,9 +37,10 @@ std::vector<std::string> orcacCandidates(const std::string &engine_path) {
       out.emplace_back(e);
     }
   }
-#if !defined(_WIN32) && !defined(__APPLE__)
-  out.emplace_back("liborcac.so.1");
+#ifdef __APPLE__
+  out.emplace_back("liborcac.1.dylib");
 #endif
+  out.emplace_back("liborcac.so.1");
   for (auto &c : abi::engine_candidates("orcac", "", {})) {
     out.push_back(std::move(c));
   }
