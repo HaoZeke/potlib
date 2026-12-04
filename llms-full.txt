@@ -4167,7 +4167,48 @@ and multiplicity that the electron count cannot hold.
 - Each call starts a process, so a call costs the ORCA start-up time on top of
   the SCF.
   The class suits a few hundred to a few thousand single points.
-- There is no `potserv` backend, engine plugin or Python class for it yet.
+- There is no `potserv` backend or Python class for it yet.
+  The optional eOn-compatible engine plugin is documented below.
+
+### eOn-compatible engine plugin
+
+To run an isolated molecule with eOn 3.7.1, build rgpot with ORCA and RPC.
+For Meson, enable `with_orca` and `with_rpc`.
+For CMake, enable `RGPOT_WITH_ORCA` and `RGPOT_WITH_RPC`.
+Enable the result cache at build time with `with_cache` or `RGPOT_WITH_CACHE` to
+count computed and cached results.
+
+The plugin reads the `OrcaParams` message installed with it.
+This message stores the method at field zero.
+The rgconf `PotentialConfig.orca` interface uses a different wire layout.
+Set `RGPOT_PREFIX` to the rgpot installation prefix and run the encoder in the
+eOn job directory.
+This example selects a neutral singlet at HF/STO-3G.
+
+```bash
+capnp encode "$RGPOT_PREFIX/include/rgpot/engine/eon_orca/OrcaParams.capnp" OrcaParams > orca.params <<'EOF'
+(method = "HF", basis = "STO-3G", charge = 0, multiplicity = 1)
+EOF
+```
+
+In `config.ini`, select the rgpot potential and set `engine_path` to the
+installed plugin.
+The example path assumes a Linux install under `/opt/rgpot`.
+
+```ini
+[Potential]
+potential = rgpot
+
+[RgpotPot]
+backend = orca
+engine_path = /opt/rgpot/lib/liborca_engine.so
+params_path = orca.params
+```
+
+The plugin looks for the ORCA program in the message's `executable` field, then
+in `RGPOT_ORCA`, `ORCA` and `ORCA_EXE`, then on `PATH`.
+Each computed evaluation returns both the energy and the forces.
+Changing charge or multiplicity clears the stored orbitals.
 
 ### Tests
 
@@ -24766,8 +24807,8 @@ explicit ORCACPot(ORCACConfig config);
   A non-empty `engine_path` is the only library tried.
   Otherwise the search is `ORCAC_LIBRARY` and `RGPOT_ORCAC_ENGINE` when set,
   then `liborcac.1.dylib` on macOS, followed on all platforms by
-  `liborcac.so.1`, `liborcac.so`, `./liborcac.so`, the unversioned
-  `.dylib` names and `orcac.dll`.
+  `liborcac.so.1`, `liborcac.so`, `./liborcac.so`, the unversioned `.dylib`
+  names and `orcac.dll`.
 - Units :: positions in Angstrom, energy in eV, forces in
   eV/Angstrom. `liborcac` returns the energy in Hartree and the gradient `dE/dx`
   in Hartree/Bohr; the force is the negative gradient, converted with
@@ -41767,6 +41808,11 @@ Edit `docs/newsfragments/`, never hand-write `## [X.Y.Z]` sections above the
 towncrier marker.
 
 ## Unreleased
+
+Add the optional eOn-compatible `liborca_engine` plugin: historical
+`OrcaParams` wire layout, released `ORCAPot` evaluation through
+`EngineTable`, and Meson/CMake install of the private schema beside the
+engine (not rgconf `ORCAParams`).
 
 The pinned LinkCell runtime supports rebuilding periodic neighbour rows from a host thread destructor.
 

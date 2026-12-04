@@ -203,32 +203,45 @@ and multiplicity that the electron count cannot hold.
 
 ** eOn-compatible engine plugin
 
-When =-Dwith_orca=true= and =-Dwith_rpc=true=, Meson also builds
-=liborca_engine.so= (CMake: the =orca_engine= target with
-=-DRGPOT_WITH_ORCA=ON= and =-DRGPOT_WITH_RPC=ON=).
-That library is the historical eOn entry: eOn's =[RgpotPot] backend = orca=
-loads it and passes a Cap'n Proto flat-array =OrcaParams= message from
-=params_path=.
+To run an isolated molecule with eOn 3.7.1, build rgpot with ORCA and RPC.
+For Meson, enable =with_orca= and =with_rpc=.
+For CMake, enable =RGPOT_WITH_ORCA= and =RGPOT_WITH_RPC=.
+Enable the result cache at build time with =with_cache= or =RGPOT_WITH_CACHE= to
+count computed and cached results.
 
-=OrcaParams= is the historical eOn wire layout for this plugin only.
-It is not the public rgconf =PotentialConfig.orca= / =ORCAParams= arm and is
-not overlaid onto the vendored =Potentials.capnp=.
-Field ordinals match the historical layout (=method= at =@0=).
-The schema installs to
-=$prefix/include/rgpot/engine/eon_orca/OrcaParams.capnp= (Meson and CMake).
+The plugin reads the =OrcaParams= message installed with it.
+This message stores the method at field zero.
+The rgconf =PotentialConfig.orca= interface uses a different wire layout.
+Set =RGPOT_PREFIX= to the rgpot installation prefix and run the encoder in the
+eOn job directory.
+This example selects a neutral singlet at HF/STO-3G.
 
-#+attr_rgpot: syntax encodes OrcaParams for eOn params_path
+#+attr_rgpot: syntax encodes the ORCA engine parameters in the job directory
 #+begin_src bash
-SCHEMA=CppCore/rgpot/engine/eon_orca/OrcaParams.capnp   # or $PREFIX/include/...
-printf '%s\n' '(method = "HF", basis = "STO-3G", charge = 0, multiplicity = 1, keywords = "", executable = "")' |
-  capnp encode "$SCHEMA" OrcaParams > orca.params
+capnp encode "$RGPOT_PREFIX/include/rgpot/engine/eon_orca/OrcaParams.capnp" OrcaParams > orca.params <<'EOF'
+(method = "HF", basis = "STO-3G", charge = 0, multiplicity = 1)
+EOF
 #+end_src
 
-Evaluation uses released =ORCAPot= through =EngineTable=.
-An empty =executable= resolves as =RGPOT_ORCA=, then =ORCA=, then =ORCA_EXE=,
-then =orca= on =PATH=.
-=rgpot_engine_set_charge_spin= updates charge and multiplicity and drops
-orbitals. Cache compute/hit counts need =-Dwith_cache=true=.
+In =config.ini=, select the rgpot potential and set =engine_path= to the
+installed plugin.
+The example path assumes a Linux install under =/opt/rgpot=.
+
+#+attr_rgpot: syntax selects the installed ORCA plugin in eOn
+#+begin_src ini
+[Potential]
+potential = rgpot
+
+[RgpotPot]
+backend = orca
+engine_path = /opt/rgpot/lib/liborca_engine.so
+params_path = orca.params
+#+end_src
+
+The plugin looks for the ORCA program in the message's =executable= field, then
+in =RGPOT_ORCA=, =ORCA= and =ORCA_EXE=, then on =PATH=.
+Each computed evaluation returns both the energy and the forces.
+Changing charge or multiplicity clears the stored orbitals.
 
 ** Tests
 
