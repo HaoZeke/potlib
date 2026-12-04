@@ -943,8 +943,8 @@ explicit ORCACPot(ORCACConfig config);
   A non-empty =engine_path= is the only library tried.
   Otherwise the search is =ORCAC_LIBRARY= and =RGPOT_ORCAC_ENGINE= when set,
   then =liborcac.1.dylib= on macOS, followed on all platforms by
-  =liborcac.so.1=, =liborcac.so=, =./liborcac.so=, the unversioned
-  =.dylib= names and =orcac.dll=.
+  =liborcac.so.1=, =liborcac.so=, =./liborcac.so=, the unversioned =.dylib=
+  names and =orcac.dll=.
 - Units :: positions in Angstrom, energy in eV, forces in
   eV/Angstrom. =liborcac= returns the energy in Hartree and the gradient =dE/dx=
   in Hartree/Bohr; the force is the negative gradient, converted with
