@@ -3929,9 +3929,7 @@ if get_option('with_tests')
                 find_program('python3'),
                 args: [
                     meson.current_source_dir() / 'tests/check_meam_stress_bench.py',
-                ]
-                + exe_wrapper_args
-                + [
+                ] + exe_wrapper_args + [
                     meam_stress_bench.full_path(),
                 ],
                 kwargs: _rt_kw['meam_stress_bench_errors'],
