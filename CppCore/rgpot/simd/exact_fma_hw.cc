@@ -3,9 +3,14 @@
 
 #include "rgpot/simd/exact_fma.hpp"
 
+#if defined(_M_X64) && defined(_MSC_VER)
+#include <immintrin.h>
+#include <intrin.h>
+#endif
+
 namespace rgpot::simd {
 
-// exp.cc defines exact_fma_hw, and every build compiles it with this file.
+// On GNU-compatible x86 builds, exp.cc provides the hardware FMA.
 // A weak copy here would stay in .text with no symbol after the link picks
 // the strong one, and the instruction set architecture (ISA) audit cannot
 // name it.
@@ -34,6 +39,33 @@ bool cpuid_fma_usable() {
   __asm__("xgetbv" : "=a"(xlo), "=d"(xhi) : "c"(0u));
   (void)xhi;
   return (xlo & 6u) == 6u;
+}
+} // namespace detail
+#elif defined(_M_X64) && defined(_MSC_VER)
+// Keep the FMA instruction outside baseline callers, including under LTO.
+__declspec(noinline) double exact_fma_hw(double a, double b, double c) {
+  return _mm_cvtsd_f64(
+      _mm_fmadd_sd(_mm_set_sd(a), _mm_set_sd(b), _mm_set_sd(c)));
+}
+
+namespace detail {
+bool cpuid_fma_usable() {
+  int info[4] = {};
+  __cpuid(info, 0);
+  if (info[0] < 1) {
+    return false;
+  }
+  __cpuid(info, 1);
+  const unsigned ecx = static_cast<unsigned>(info[2]);
+  constexpr unsigned kFma = 1u << 12;
+  constexpr unsigned kOsxsave = 1u << 27;
+  constexpr unsigned kAvx = 1u << 28;
+  if ((ecx & (kFma | kOsxsave | kAvx)) != (kFma | kOsxsave | kAvx)) {
+    return false;
+  }
+  // Same XCR0 mask as the GCC path: XMM and YMM state must be saved.
+  const unsigned long long xcr0 = _xgetbv(0);
+  return (xcr0 & 6ull) == 6ull;
 }
 } // namespace detail
 #endif

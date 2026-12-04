@@ -38,17 +38,15 @@ constexpr double kBoundSlack = 1e-6;
 
 thread_local std::uint64_t searches_run = 0;
 
-// Hardware instantiations are compiled inside a target("fma") function, so
-// fma_insn becomes vfmadd there. That helper and the target attribute
-// are GCC and Clang. MSVC uses std::fma in the same instantiation. The other
-// instantiation is mul_add: the same instruction when this unit was built
-// with FMA, and the Dekker TwoProduct plus TwoSum otherwise. Both match
-// std::fma.
+// GCC and Clang inline the fused instruction in the target-specific fold.
+// MSVC isolates it in exact_fma_hw so baseline callers can use the same binary.
 template <bool Hardware>
 double product_add(double a, double b, double c) {
   if constexpr (Hardware) {
 #if defined(__GNUC__) || defined(__clang__)
     return rgpot::simd::detail::fma_insn(a, b, c);
+#elif defined(_M_X64)
+    return rgpot::simd::exact_fma_hw(a, b, c);
 #else
     return std::fma(a, b, c);
 #endif
@@ -874,11 +872,8 @@ bool fold_search(bool narrow, const double cell[9], const double inv[9],
                                  dz);
 }
 
-// The attribute keeps vfmadd in this body. The caller enters it only after
-// simd::detail::fma_hw_active() finds a usable FMA, and the guard is the
-// one that function uses: target("fma") is an x86 target name, which GCC
-// rejects on aarch64. Elsewhere fma_hw_active() is false, so this body is
-// never entered and the caller keeps the portable path.
+// GNU-compatible x86 builds isolate FMA instructions in this function.
+// MSVC uses the out-of-line intrinsic in product_add<true>.
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
 __attribute__((target("fma"), noinline, flatten))
 #endif

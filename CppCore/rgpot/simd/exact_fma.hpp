@@ -68,7 +68,10 @@ extern "C" const glibc_cpuid_leaf *__x86_get_cpuid_feature_leaf(unsigned int)
     __attribute__((weak, pure));
 #endif
 
-#if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
+// GCC/Clang define __x86_64__; MSVC uses _M_X64. Both are x86-64 hosts that
+// can run VEX FMA after the same CPUID and XCR0 checks.
+#if (defined(__x86_64__) || defined(_M_X64)) &&                                 \
+    (defined(__GNUC__) || defined(__clang__) || defined(_MSC_VER))
 /// FMA3 from CPUID leaf 1 (ECX bit 12), with the OS saving the YMM state
 /// (OSXSAVE and AVX set, XCR0 bits 1 and 2), the conditions Intel's manual
 /// gives for executing VEX-encoded FMA. Needs no C library support. Out of
@@ -77,7 +80,7 @@ bool cpuid_fma_usable();
 
 /// glibc's verdict on FMA where the C library has one (2.33 and newer), so
 /// GLIBC_TUNABLES=glibc.cpu.hwcaps=-FMA also selects the software path.
-/// True when there is no such reader.
+/// True when there is no such reader (mingw, MSVC UCRT).
 inline bool glibc_allows_fma() {
 #if defined(__GLIBC__)
   if (__x86_get_cpuid_feature_leaf == nullptr) {
@@ -110,7 +113,8 @@ inline bool fma_env_software() {
 /// instruction and the software path return the same bits, so this decides
 /// speed only.
 inline bool fma_hw_active() {
-#if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
+#if (defined(__x86_64__) || defined(_M_X64)) &&                                 \
+    (defined(__GNUC__) || defined(__clang__) || defined(_MSC_VER))
   static const bool active =
       !fma_env_software() && cpuid_fma_usable() && glibc_allows_fma();
   return active;
@@ -121,8 +125,10 @@ inline bool fma_hw_active() {
 
 } // namespace detail
 
-#if defined(__x86_64__)
+#if defined(__x86_64__) || defined(_M_X64)
 double exact_fma_hw(double a, double b, double c);
+#endif
+#if defined(__x86_64__)
 double r2_hw(double dx, double dy, double dz);
 void r2_hw_n(const double *dx, const double *dy, const double *dz, double *out,
              std::size_t n);
@@ -549,7 +555,7 @@ RGPOT_NO_FP_CONTRACT RGPOT_FMA_INLINE inline double mul_add(double a, double b, 
   // The instruction, not std::fma: a glibc ifunc follows the hwcaps tunable
   // and would run the software path while this unit can still emit FMA.
   return __builtin_fma(a, b, c);
-#elif defined(__x86_64__)
+#elif defined(__x86_64__) || defined(_M_X64)
   if (detail::fma_hw_active()) {
     return exact_fma_hw(a, b, c);
   }
