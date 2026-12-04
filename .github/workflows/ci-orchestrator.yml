@@ -283,6 +283,7 @@ jobs:
       CCACHE_DIR: ${{ github.workspace }}/.ccache
       CCACHE_COMPILERCHECK: content
       CCACHE_MAXSIZE: 500M
+      RUST_BACKTRACE: full
     strategy:
       fail-fast: false
       matrix:
@@ -297,6 +298,8 @@ jobs:
           submodules: recursive
       - name: Build the linkcell and minimage runtimes
         uses: ./.github/actions/linkcell
+        env:
+          CARGO_PROFILE_RELEASE_DEBUG: line-tables-only
       - name: Ensure potctl
         uses: ./.github/actions/ensure-potctl
         with:
