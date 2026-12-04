@@ -25,6 +25,9 @@
 #include <limits>
 
 namespace rgpot::eam {
+#if defined(__GNUC__) && !defined(_WIN32)
+#pragma GCC visibility push(hidden)
+#endif
 namespace detail {
 
 inline constexpr int kExpTableBits = 7;
@@ -406,6 +409,9 @@ inline double exp_aor(double x) {
 }
 
 } // namespace detail
+#if defined(__GNUC__) && !defined(_WIN32)
+#pragma GCC visibility pop
+#endif
 
 /// e^x with the Arm N=128 order-5 table, fused scale step, and the
 /// domain edges of simd::exp. Used only by the cell-list EAM kernel.
