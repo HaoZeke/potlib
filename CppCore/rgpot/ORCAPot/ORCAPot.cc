@@ -22,6 +22,9 @@
 #include <sstream>
 #include <system_error>
 
+#if defined(__APPLE__)
+#include <crt_externs.h>
+#endif
 #include <fcntl.h>
 #include <sys/stat.h>
 #if defined(__linux__)
@@ -325,6 +328,22 @@ ChildStatus runChild(const std::string &executable, const std::string &input,
                      const std::string &cwd, const std::string &out_path,
                      const std::string &err_path, double timeout_s) {
   ChildStatus status;
+  // Preserve the configured scratch path in the child, including site aliases.
+  // Prepare the environment before fork so the child only calls POSIX primitives.
+  std::string pwd = "PWD=" + cwd;
+  std::vector<char *> child_env;
+#if defined(__APPLE__)
+  char **environment = *_NSGetEnviron();
+#else
+  char **environment = ::environ;
+#endif
+  for (char **entry = environment; *entry; ++entry) {
+    if (std::strncmp(*entry, "PWD=", 4) != 0) {
+      child_env.push_back(*entry);
+    }
+  }
+  child_env.push_back(pwd.data());
+  child_env.push_back(nullptr);
   const int in_fd = openAbove(::open("/dev/null", O_RDONLY | O_CLOEXEC));
   const int out_fd = openAbove(::open(
       out_path.c_str(), O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644));
@@ -356,7 +375,7 @@ ChildStatus runChild(const std::string &executable, const std::string &input,
       ::_exit(126);
     }
     closeExtraFds(max_fd);
-    ::execv(executable.c_str(), argv);
+    ::execve(executable.c_str(), argv, child_env.data());
     ::_exit(127);
   }
   ::close(in_fd);
@@ -461,9 +480,6 @@ ORCAPot::ORCAPot(const ORCAConfig &config)
   }
   if (!ec) {
     fs::create_directories(parent, ec);
-  }
-  if (!ec) {
-    parent = fs::canonical(parent, ec);
   }
   if (ec) {
     throw ORCAError("ORCAPot: scratch directory " + parent.string() + ": " +

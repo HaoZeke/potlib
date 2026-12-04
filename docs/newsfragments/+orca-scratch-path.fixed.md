@@ -1,2 +1,2 @@
-Resolve symlinks in the ORCA scratch directory so `runDirectory()` reports
-the working directory seen by the ORCA process on cluster storage.
+Pass the configured scratch path to ORCA in the child's PWD so shell launchers
+report the same directory as runDirectory() when the path contains symlinks.
