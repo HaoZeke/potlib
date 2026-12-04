@@ -3,15 +3,11 @@
 """meam_stress_bench returns 2 for a missing reference, a non-integer
 repeat count, and a repeat count below 1.
 
-The working directory is the source root.
+The working directory is the source root. The bench is a Windows executable
+on a mingw cross build, so the test passes the meson exe wrapper after
+--exe-wrapper and runs the bench through it.
 
-Usage:
-  check_meam_stress_bench.py [WRAPPER...] BENCH
-
-The only required argument is the bench binary. A cross build passes its
-exe_wrapper words before BENCH (see exe_wrapper_args in meson.build); a
-native build passes BENCH alone. Meson does not wrap a python3 test
-command, so the script must put the wrapper in front of every spawn.
+Usage: check_meam_stress_bench.py BENCH [--exe-wrapper WORD ...]
 """
 
 from __future__ import annotations
@@ -20,22 +16,31 @@ import subprocess
 import sys
 
 
-def run(
-    wrapper: list[str], bench: str, args: list[str]
-) -> subprocess.CompletedProcess[str]:
+def run(wrapper: list[str], bench: str, args: list[str]) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [*wrapper, bench, *args], capture_output=True, text=True, check=False
     )
 
 
 def main() -> int:
-    if len(sys.argv) < 2:
+    args = sys.argv[1:]
+    wrapper: list[str] = []
+    if "--exe-wrapper" in args:
+        at = args.index("--exe-wrapper")
+        args, wrapper = args[:at], args[at + 1 :]
+        if not wrapper:
+            print(
+                "usage: check_meam_stress_bench.py BENCH [--exe-wrapper WORD ...]",
+                file=sys.stderr,
+            )
+            return 2
+    if len(args) != 1 or (wrapper and not wrapper[0]):
         print(
-            "usage: check_meam_stress_bench.py [WRAPPER...] BENCH",
+            "usage: check_meam_stress_bench.py BENCH [--exe-wrapper WORD ...]",
             file=sys.stderr,
         )
         return 1
-    *wrapper, bench = sys.argv[1:]
+    bench = args[0]
     library = "CppCore/tests/data/meam/library.meam"
     parameters = "CppCore/tests/data/meam/Ni.meam"
     reference = "CppCore/tests/data/meam/ni_cubic.ref"

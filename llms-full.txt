@@ -41837,6 +41837,11 @@ The pinned LinkCell runtime supports rebuilding periodic neighbour rows from a h
 `exe_wrapper`, so a MinGW PE starts under wine instead of raising
 `Exec format error` on a Linux host.
 
+The MSYS2 MINGW64 and mingw-w64 wine CI jobs build in release mode.
+A HessianTest timeout at -O0 is the suspected reason.
+NeighbourLayerTest is in that same suspected group. The jobs lose
+their -O0 coverage.
+
 The MinGW thread-local header declares thread atexit itself.
 When _GLIBCXX_NOTHROW is defined the declaration uses it, and
 otherwise it uses noexcept. thread_local_nothrow_check is a static
@@ -41854,6 +41859,12 @@ the versioned and unversioned fallback names when loading fails.
 
 Installed static CMake targets carry the search directories for their Fortran
 runtime libraries so C++ projects can link them with a different compiler.
+
+The MinGW wine job runs the MEAM stress bench error check through the exe wrapper.
+Wine tests run through ci/gha/wine_wrapper.sh, which writes the program stdout and stderr after wine returns.
+A SIGTERM during that run writes the same streams and exits with wine's status, or with 128 plus the signal.
+A finished test waiting on a pipe that wineserver still holds is the suspected hang this avoids.
+Library, CLI and crate behaviour are unchanged.
 
 ---
 

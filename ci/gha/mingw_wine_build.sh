@@ -1,13 +1,18 @@
 #!/usr/bin/env bash
 # MIT License
 # Copyright 2023--present rgpot developers
-# MinGW-w64 cross build of rgpot with the tests run under wine.
+# MinGW cross build of rgpot with the tests run under wine.
 # Usage: ci/gha/mingw_wine_build.sh BUILD_DIR [meson setup options...]
 # Needs the Debian/Ubuntu mingw-w64 posix compilers (C, C++, Fortran),
 # wine, cmake, ninja, meson, and rustup's x86_64-pc-windows-gnu target.
 # Catch2 is built for the target into BUILD_DIR-deps on the first run.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
+# wine_wrapper.sh is the cross file's exe_wrapper. It has to be on PATH
+# for meson setup and for the test run.
+gha_dir="$(cd "$(dirname "$0")" && pwd)"
+PATH="${gha_dir}:${PATH}"
+export PATH
 build=$(realpath -m "$1")
 shift
 deps="${build}-deps"
