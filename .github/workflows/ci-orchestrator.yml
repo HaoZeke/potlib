@@ -479,7 +479,7 @@ jobs:
         with:
           msystem: MINGW64
           update: true
-          install: git
+          # Native Git preserves revision arguments passed by MinGW Python.
           # gcc lists libgomp as optional. -fopenmp still asks ld for
           # -lgomp. The openmp package is LLVM's runtime and does not
           # provide that library.
@@ -488,7 +488,7 @@ jobs:
           # The static archive itself ships in the gcc package.
           pacboy: >-
             gcc:p gcc-fortran:p gcc-libs:p libgomp:p meson:p ninja:p
-            cmake:p pkgconf:p catch:p eigen3:p rust:p python:p
+            cmake:p pkgconf:p catch:p eigen3:p rust:p python:p git:p
       - name: Build and test
         run: |
           set -euo pipefail
