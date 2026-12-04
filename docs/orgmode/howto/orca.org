@@ -212,8 +212,9 @@ count computed and cached results.
 The plugin reads the =OrcaParams= message installed with it.
 This message stores the method at field zero.
 The rgconf =PotentialConfig.orca= interface uses a different wire layout.
-Run the encoder in the eOn job directory. Set the shell variable =prefix=
-to the installation directory containing the schema.
+Run the encoder in the eOn job directory.
+Set the shell variable =prefix= to the installation directory containing the
+schema.
 This example selects a neutral singlet at HF/STO-3G.
 
 #+attr_rgpot: syntax encodes the ORCA engine parameters in the job directory

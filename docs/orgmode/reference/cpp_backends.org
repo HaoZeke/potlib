@@ -554,7 +554,8 @@ void setChargeMultiplicity(int charge, int multiplicity);
 
 - Inputs :: molecular charge and spin multiplicity ($2S+1$).
 - Units :: elementary charges for charge, dimensionless for multiplicity.
-- Outputs :: none. Changing either value clears the stored wavefunction.
+- Outputs :: none.
+  Changing either value clears the stored wavefunction.
   Supplying the same pair preserves it.
 - Errors :: =std::invalid_argument= if the multiplicity is below one.
 
