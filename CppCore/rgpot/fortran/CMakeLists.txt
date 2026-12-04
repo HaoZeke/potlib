@@ -95,19 +95,32 @@ foreach(runtime IN LISTS _rgpot_fortran_runtime)
     if(_rgpot_runtime_file)
       get_filename_component(_rgpot_runtime_dir "${_rgpot_runtime_file}" DIRECTORY)
       file(RELATIVE_PATH _rgpot_runtime_rel "${CMAKE_INSTALL_PREFIX}" "${_rgpot_runtime_dir}")
+      if(DEFINED ENV{CONDA_PREFIX} AND IS_DIRECTORY "$ENV{CONDA_PREFIX}")
+        file(RELATIVE_PATH _rgpot_env_rel "$ENV{CONDA_PREFIX}" "${_rgpot_runtime_dir}")
+      else()
+        set(_rgpot_env_rel "..")
+      endif()
       if(NOT IS_ABSOLUTE "${_rgpot_runtime_rel}" AND
          NOT _rgpot_runtime_rel MATCHES "^\\.\\.(/|$)")
-        # CMake resolves relative install interface directories at import.
-        set(_rgpot_runtime_dir "${_rgpot_runtime_rel}")
+        target_link_directories(rgpot_fortran_kernels INTERFACE
+          "$<INSTALL_INTERFACE:${_rgpot_runtime_rel}>")
+      elseif(NOT IS_ABSOLUTE "${_rgpot_env_rel}" AND
+             NOT _rgpot_env_rel MATCHES "^\\.\\.(/|$)")
+        # Resolve development-environment runtimes in the consumer's prefix.
+        list(APPEND _rgpot_env_runtime_dirs "${_rgpot_env_rel}")
+      else()
+        target_link_directories(rgpot_fortran_kernels INTERFACE
+          "$<INSTALL_INTERFACE:${_rgpot_runtime_dir}>")
       endif()
-      target_link_directories(rgpot_fortran_kernels INTERFACE
-        "$<INSTALL_INTERFACE:${_rgpot_runtime_dir}>")
     endif()
     unset(_rgpot_runtime_file CACHE)
   endif()
   target_link_libraries(rgpot_fortran_kernels PRIVATE
     "$<INSTALL_INTERFACE:${runtime}>")
 endforeach()
+
+list(REMOVE_DUPLICATES _rgpot_env_runtime_dirs)
+set(RGPOT_ENV_RUNTIME_DIRS "${_rgpot_env_runtime_dirs}" PARENT_SCOPE)
 
 # The direct CuH2 plugin is a separate public bind(c) entry point.
 add_library(rgpot_cuh2 SHARED ${_rgpot_common_sources}
