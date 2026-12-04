@@ -135,7 +135,8 @@ TEST_CASE("calculator-group C ABI exports unmangled symbols",
       self == nullptr ? "dlopen(nullptr)" : firstMissing(self);
   if (self != nullptr)
     dlclose(self);
-  INFO("symbol missing from statically linked test binary: " << missing);
+  INFO("statically linked test binary, first unresolved symbol: "
+       << (missing ? missing : "none"));
   REQUIRE(missing == nullptr);
 #endif
 }
