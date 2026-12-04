@@ -41771,6 +41771,9 @@ towncrier marker.
 `exe_wrapper`, so a MinGW PE starts under wine instead of raising
 `Exec format error` on a Linux host.
 
+Installed static CMake targets carry the search directories for their Fortran
+runtime libraries so C++ projects can link them with a different compiler.
+
 ---
 
 # Contributing to ~rgpot~
