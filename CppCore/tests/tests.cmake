@@ -685,6 +685,40 @@ if(_on)
                 "RGPOT_ENGINE_STUB_MODEL=${CMAKE_CURRENT_BINARY_DIR}/engine_stub_model.bin")
 endif()
 
+# eOn-compatible orca engine: CMake builds the plugin, so these are not
+# @engine_plugins. Cache-positive cases are a separate registry entry.
+rgpot_test_enabled(OrcaEngineTest _on)
+if(_on)
+  if(NOT TARGET orca_engine)
+    message(FATAL_ERROR "OrcaEngineTest is enabled but orca_engine was not built")
+  endif()
+  find_package(Catch2 3 REQUIRED)
+  add_executable(orca_engine_test CppCore/tests/OrcaEngineTest.cc
+                                  "${_eon_orca_out}/OrcaParams.capnp.cpp")
+  target_include_directories(
+    orca_engine_test PRIVATE "${_eon_orca_out}"
+                             "${CMAKE_CURRENT_SOURCE_DIR}/CppCore"
+                             "${CMAKE_CURRENT_SOURCE_DIR}/CppCore/tests"
+                             "${CAPNP_OUTPUT_DIR}/rgpot/rpc"
+                             "${CAPNP_OUTPUT_DIR}")
+  target_compile_definitions(orca_engine_test PRIVATE ${_rgpot_test_definitions})
+  target_compile_options(orca_engine_test PRIVATE ${_rgpot_fp_contract_off})
+  target_link_libraries(
+    orca_engine_test PRIVATE rgpot::rgpot CapnProto::capnp-rpc
+                             Catch2::Catch2WithMain ${CMAKE_DL_LIBS})
+  rgpot_add_test(OrcaEngineTest COMMAND orca_engine_test "~[cache]"
+    ENVIRONMENT "RGPOT_ENGINE_ORCA=$<TARGET_FILE:orca_engine>")
+endif()
+rgpot_test_enabled(OrcaEngineCacheTest _on)
+if(_on)
+  if(NOT TARGET orca_engine_test)
+    message(FATAL_ERROR
+      "OrcaEngineCacheTest needs orca_engine_test (OrcaEngineTest gate)")
+  endif()
+  rgpot_add_test(OrcaEngineCacheTest COMMAND orca_engine_test "[cache]"
+    ENVIRONMENT "RGPOT_ENGINE_ORCA=$<TARGET_FILE:orca_engine>")
+endif()
+
 rgpot_test_enabled(external_engine_refcount _on)
 if(_on)
   add_library(external_refcount_engine SHARED

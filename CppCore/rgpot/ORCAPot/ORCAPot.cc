@@ -504,6 +504,18 @@ void ORCAPot::reset() {
   m_guess_numbers.clear();
 }
 
+void ORCAPot::setChargeMultiplicity(int charge, int multiplicity) {
+  if (multiplicity < 1) {
+    throw std::invalid_argument("ORCAPot: multiplicity must be at least 1");
+  }
+  if (charge == m_config.charge && multiplicity == m_config.multiplicity) {
+    return;
+  }
+  m_config.charge = charge;
+  m_config.multiplicity = multiplicity;
+  reset();
+}
+
 void ORCAPot::forceImpl(const ForceInput &in, ForceOut *out) const {
   rejectPeriodicBox(in.box);
   const std::size_t n = in.nAtoms;

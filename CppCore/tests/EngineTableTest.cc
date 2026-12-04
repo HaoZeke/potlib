@@ -1296,6 +1296,16 @@ TEST_CASE("cpmd engine omits orbital selection when the engine lacks it",
   e.destroy(pot);
 }
 
+TEST_CASE("orca engine is listed when built", "[engine][orca]") {
+  // RGPOT_ENGINE_EXPECT includes ORCA when Meson built liborca_engine; a
+  // listed engine without RGPOT_ENGINE_ORCA fails open_engine.
+  Engine e;
+  if (!open_engine("ORCA", e)) {
+    return;
+  }
+  check_identity(e, "orca");
+}
+
 TEST_CASE("skala engine", "[engine][skala]") {
   capnp::MallocMessageBuilder msg;
   auto p = msg.initRoot<::NWChemParams>();

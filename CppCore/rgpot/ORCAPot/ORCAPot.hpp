@@ -127,6 +127,10 @@ public:
   /// Forget the stored orbitals. The next call starts from ORCA's guess.
   void reset();
 
+  /// Replace charge and spin multiplicity. Drops stored orbitals when either
+  /// value changes (paramsKey changes with them).
+  void setChargeMultiplicity(int charge, int multiplicity);
+
   [[nodiscard]] const ORCAConfig &config() const noexcept { return m_config; }
 
   /// Absolute path of the executable the instance runs.

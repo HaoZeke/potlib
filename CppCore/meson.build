@@ -1119,6 +1119,52 @@ if not get_option('with_rpc_client_only')
                 ),
             )
         endif
+        if has_orca
+            _eon_orca_capnp = custom_target(
+                'eon_orca_params_capnp',
+                input: files('rgpot/engine/eon_orca/OrcaParams.capnp'),
+                output: ['OrcaParams.capnp.cpp', 'OrcaParams.capnp.h'],
+                command: [
+                    python,
+                    meson.current_source_dir() / 'rgpot/rpc/capnp_compile.py',
+                    capnp,
+                    '@OUTDIR@',
+                    meson.current_source_dir() / 'rgpot/engine/eon_orca',
+                    '@INPUT@',
+                ],
+            )
+            _orca_exports = []
+            _orca_export_args = []
+            if host_machine.system() == 'linux'
+                _orca_exports = files('rgpot/engine/orca.exports')
+                _orca_export_args = [
+                    '-Wl,--version-script=' + _orca_exports[0].full_path(),
+                ]
+            endif
+            orca_engine = shared_library(
+                'orca_engine',
+                [
+                    _engine_common,
+                    files('rgpot/engine/OrcaEngine.cc'),
+                    _eon_orca_capnp,
+                ],
+                dependencies: _engine_deps,
+                link_with: [rgpot],
+                link_whole: [orca_pot],
+                link_args: _orca_export_args,
+                link_depends: _orca_exports,
+                cpp_args: _engine_args,
+                include_directories: _incdirs,
+                gnu_symbol_visibility: 'default',
+                install: not meson.is_subproject(),
+            )
+            if not meson.is_subproject()
+                install_data(
+                    'rgpot/engine/eon_orca/OrcaParams.capnp',
+                    install_dir: get_option('includedir') / 'rgpot' / 'engine' / 'eon_orca',
+                )
+            endif
+        endif
     endif
 
     # Subproject consumers (eOn's wrap fallback) take the umbrella through
@@ -3255,6 +3301,14 @@ if get_option('with_tests')
                     skala_engine.full_path(),
                 )
             endif
+            if has_orca
+                engine_table_expect += ['ORCA']
+                engine_table_depends += [orca_engine]
+                engine_table_env.set(
+                    'RGPOT_ENGINE_ORCA',
+                    orca_engine.full_path(),
+                )
+            endif
             if has_xtb
                 engine_table_expect += ['XTB']
                 engine_table_depends += [xtb_engine]
@@ -3319,6 +3373,44 @@ if get_option('with_tests')
                 depends: engine_table_depends,
                 workdir: meson.source_root(),
             )
+            if has_orca
+                _orca_engine_test_env = environment()
+                _orca_engine_test_env.set(
+                    'RGPOT_ENGINE_ORCA',
+                    orca_engine.full_path(),
+                )
+                orca_engine_test = executable(
+                    'orca_engine_test',
+                    sources: [
+                        'tests/OrcaEngineTest.cc',
+                        _eon_orca_capnp,
+                    ],
+                    dependencies: test_deps + [capnp_rpc_dep],
+                    include_directories: _incdirs + ['.'],
+                    cpp_args: test_args,
+                    link_with: _linkto,
+                    link_language: 'cpp',
+                )
+                # Uncached suite always (cache assertions gated by cpp_args).
+                test(
+                    'OrcaEngineTest',
+                    orca_engine_test,
+                    args: ['~[cache]'],
+                    env: _orca_engine_test_env,
+                    depends: [orca_engine],
+                    kwargs: _rt_kw['OrcaEngineTest'],
+                )
+                if get_option('with_cache')
+                    test(
+                        'OrcaEngineCacheTest',
+                        orca_engine_test,
+                        args: ['[cache]'],
+                        env: _orca_engine_test_env,
+                        depends: [orca_engine],
+                        kwargs: _rt_kw['OrcaEngineCacheTest'],
+                    )
+                endif
+            endif
             # makePotential over the classical engine (plugin arm) and a
             # stand-in liborcac ABI 1 (orca arm).
             orcac_fake_engine = shared_library(

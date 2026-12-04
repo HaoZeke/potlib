@@ -158,6 +158,10 @@ const char *rgpot_engine_version(void) {
 RgpotEnginePot *rgpot_engine_create(const void *config, size_t config_len,
                                     char *errbuf, size_t errlen) {
   const std::string name = rgpot::engine::backend_name();
+  // Cap'n Proto flat arrays are 8-byte words: length must be a multiple of
+  // eight. An unaligned pointer with a valid length is copied into a
+  // word-aligned buffer so FlatArrayMessageReader is well-defined for every
+  // backend that shares this table.
   if (!config || config_len == 0 || config_len % 8 != 0) {
     copy_message("rgpot_engine_create(" + name +
                      "): a word-aligned Cap'n Proto params message is required",
@@ -165,7 +169,16 @@ RgpotEnginePot *rgpot_engine_create(const void *config, size_t config_len,
     return nullptr;
   }
   try {
-    rgpot::engine::Created created = rgpot::engine::create(config, config_len);
+    std::vector<std::uint64_t> aligned_words;
+    const void *message = config;
+    if (reinterpret_cast<std::uintptr_t>(config) % alignof(std::uint64_t) !=
+        0) {
+      aligned_words.resize(config_len / sizeof(std::uint64_t));
+      std::memcpy(aligned_words.data(), config, config_len);
+      message = aligned_words.data();
+    }
+    rgpot::engine::Created created =
+        rgpot::engine::create(message, config_len);
     if (!created.backend || !created.backend->pot) {
       copy_message(created.error.empty()
                        ? "rgpot_engine_create(" + name + "): no potential"

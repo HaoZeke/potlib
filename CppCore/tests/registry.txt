@@ -253,6 +253,8 @@ MEAMPotTest | tests core | unit meam_pot_test MEAMPotTest.cc |
 meam_c_entry | tests core | custom |
 meam_stress_bench_errors | tests core python | custom workdir=. | @bench
 ORCAPotTest | tests core orca | unit orca_pot_test ORCAPotTest.cc |
+OrcaEngineTest | tests core rpc posix orca | custom workdir=. |
+OrcaEngineCacheTest | tests core rpc posix orca cache | custom workdir=. |
 EAMMultiImageTest | tests core eam_table | unit eam_multi_image_test EAMMultiImageTest.cc |
 CuH2 Utils Test | tests core xtensor | unit cuh2_util_test cuh2UtilsTest.cc |
 TestTempDirTest | tests core | unit test_temp_dir_test TestTempDirTest.cc |

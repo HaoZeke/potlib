@@ -860,6 +860,48 @@ if(RGPOT_WITH_RPC AND NOT RGPOT_RPC_CLIENT_ONLY)
   endif()
 endif()
 
+# eOn-compatible ORCA engine plugin (historical OrcaParams + ORCAPot).
+# CMake builds and installs this plugin (unlike classical/MOPAC/NWChem
+# engines); OrcaEngineTest is therefore not @engine_plugins.
+if(RGPOT_WITH_ORCA AND RGPOT_WITH_RPC AND NOT RGPOT_RPC_CLIENT_ONLY AND NOT WIN32)
+  find_package(Python3 COMPONENTS Interpreter REQUIRED)
+  find_program(RGPOT_CAPNP_TOOL capnp REQUIRED)
+  set(_eon_orca_dir "${CMAKE_CURRENT_SOURCE_DIR}/CppCore/rgpot/engine/eon_orca")
+  set(_eon_orca_out "${CMAKE_CURRENT_BINARY_DIR}/eon_orca_params")
+  file(MAKE_DIRECTORY "${_eon_orca_out}")
+  add_custom_command(
+    OUTPUT "${_eon_orca_out}/OrcaParams.capnp.cpp"
+           "${_eon_orca_out}/OrcaParams.capnp.h"
+    COMMAND
+      "${Python3_EXECUTABLE}"
+      "${CMAKE_CURRENT_SOURCE_DIR}/CppCore/rgpot/rpc/capnp_compile.py"
+      "${RGPOT_CAPNP_TOOL}" "${_eon_orca_out}" "${_eon_orca_dir}"
+      "${_eon_orca_dir}/OrcaParams.capnp"
+    DEPENDS "${_eon_orca_dir}/OrcaParams.capnp"
+    COMMENT "Generating private eOn OrcaParams schema"
+    VERBATIM)
+  add_library(
+    orca_engine SHARED
+    CppCore/rgpot/engine/OrcaEngine.cc
+    CppCore/rgpot/engine/EngineTable.cc
+    CppCore/rgpot/engine/EngineAbiStamp.cc
+    "${_eon_orca_out}/OrcaParams.capnp.cpp")
+  target_include_directories(
+    orca_engine PRIVATE "${_eon_orca_out}" "${CMAKE_CURRENT_SOURCE_DIR}/CppCore"
+                        "${CAPNP_OUTPUT_DIR}/rgpot/rpc" "${CAPNP_OUTPUT_DIR}")
+  target_compile_definitions(
+    orca_engine PRIVATE RGPOT_ENGINE_BUILD
+                        RGPOT_ENGINE_PROJECT_VERSION="${PROJECT_VERSION}")
+  if(DEFINED RGPOT_FP_CONTRACT_OFF)
+    target_compile_options(orca_engine PRIVATE ${RGPOT_FP_CONTRACT_OFF})
+  endif()
+  target_link_libraries(orca_engine PRIVATE rgpot::rgpot CapnProto::capnp-rpc)
+  set_target_properties(orca_engine PROPERTIES OUTPUT_NAME orca_engine)
+  install(TARGETS orca_engine LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
+  install(FILES "${_eon_orca_dir}/OrcaParams.capnp"
+          DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/rgpot/engine/eon_orca)
+endif()
+
 # --- MDI frontend ---
 # rgpot-core is built with cargo only for this option, with the Cargo features
 # meson passes for its with_rust_core and with_mdi options. rgpot-mdi and

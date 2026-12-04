@@ -198,7 +198,37 @@ and multiplicity that the electron count cannot hold.
 - Each call starts a process, so a call costs the ORCA start-up time on top of
   the SCF.
   The class suits a few hundred to a few thousand single points.
-- There is no =potserv= backend, engine plugin or Python class for it yet.
+- There is no =potserv= backend or Python class for it yet.
+  The optional eOn-compatible engine plugin is documented below.
+
+** eOn-compatible engine plugin
+
+When =-Dwith_orca=true= and =-Dwith_rpc=true=, Meson also builds
+=liborca_engine.so= (CMake: the =orca_engine= target with
+=-DRGPOT_WITH_ORCA=ON= and =-DRGPOT_WITH_RPC=ON=).
+That library is the historical eOn entry: eOn's =[RgpotPot] backend = orca=
+loads it and passes a Cap'n Proto flat-array =OrcaParams= message from
+=params_path=.
+
+=OrcaParams= is the historical eOn wire layout for this plugin only.
+It is not the public rgconf =PotentialConfig.orca= / =ORCAParams= arm and is
+not overlaid onto the vendored =Potentials.capnp=.
+Field ordinals match the historical layout (=method= at =@0=).
+The schema installs to
+=$prefix/include/rgpot/engine/eon_orca/OrcaParams.capnp= (Meson and CMake).
+
+#+attr_rgpot: syntax encodes OrcaParams for eOn params_path
+#+begin_src bash
+SCHEMA=CppCore/rgpot/engine/eon_orca/OrcaParams.capnp   # or $PREFIX/include/...
+printf '%s\n' '(method = "HF", basis = "STO-3G", charge = 0, multiplicity = 1, keywords = "", executable = "")' |
+  capnp encode "$SCHEMA" OrcaParams > orca.params
+#+end_src
+
+Evaluation uses released =ORCAPot= through =EngineTable=.
+An empty =executable= resolves as =RGPOT_ORCA=, then =ORCA=, then =ORCA_EXE=,
+then =orca= on =PATH=.
+=rgpot_engine_set_charge_spin= updates charge and multiplicity and drops
+orbitals. Cache compute/hit counts need =-Dwith_cache=true=.
 
 ** Tests
 
