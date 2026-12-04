@@ -41835,15 +41835,6 @@ The pinned LinkCell runtime supports rebuilding periodic neighbour rows from a h
 `exe_wrapper`, so a MinGW PE starts under wine instead of raising
 `Exec format error` on a Linux host.
 
-Pass the configured scratch path to ORCA in the child's PWD so shell launchers
-report the same directory as runDirectory() when the path contains symlinks.
-
-ORCAC discovers the versioned macOS library `liborcac.1.dylib` and reports
-the versioned and unversioned fallback names when loading fails.
-
-Installed static CMake targets carry the search directories for their Fortran
-runtime libraries so C++ projects can link them with a different compiler.
-
 The MinGW thread-local header declares thread atexit itself.
 When _GLIBCXX_NOTHROW is defined the declaration uses it, and
 otherwise it uses noexcept. thread_local_nothrow_check is a static
@@ -41852,6 +41843,15 @@ The layout tests keep their abi alias.
 
 MinGW builds keep per-thread scratch objects and per-thread error strings on the heap. With mingw-w64 11.0.1, when the emutls key was created first, thread exit frees the emulated TLS block before those destructors run. When the atexit key was created first, the block is still live. Upstream mingw-w64 8e06daa (2024-12-05) runs key destructors in reverse. __cxa_thread_atexit keeps its own pointer, so the destructor still reaches the object. After delete, the slot is cleared, and a later destructor on that thread gets a new object.
 A fault at thread exit under wine, in the threaded potential tests, is the suspected failure this removes.
+
+Pass the configured scratch path to ORCA in the child's PWD so shell launchers
+report the same directory as runDirectory() when the path contains symlinks.
+
+ORCAC discovers the versioned macOS library `liborcac.1.dylib` and reports
+the versioned and unversioned fallback names when loading fails.
+
+Installed static CMake targets carry the search directories for their Fortran
+runtime libraries so C++ projects can link them with a different compiler.
 
 ---
 
