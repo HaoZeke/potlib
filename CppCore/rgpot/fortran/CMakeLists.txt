@@ -86,6 +86,25 @@ set(_rgpot_fortran_runtime ${CMAKE_Fortran_IMPLICIT_LINK_LIBRARIES})
 list(REMOVE_ITEM _rgpot_fortran_runtime ${CMAKE_CXX_IMPLICIT_LINK_LIBRARIES})
 list(REMOVE_DUPLICATES _rgpot_fortran_runtime)
 foreach(runtime IN LISTS _rgpot_fortran_runtime)
+  # The consuming C++ driver can differ from both producing compilers.
+  # Locate only directories supplying a required runtime library.
+  if(NOT IS_ABSOLUTE "${runtime}")
+    unset(_rgpot_runtime_file CACHE)
+    find_library(_rgpot_runtime_file NAMES "${runtime}"
+      PATHS ${CMAKE_Fortran_IMPLICIT_LINK_DIRECTORIES} NO_DEFAULT_PATH)
+    if(_rgpot_runtime_file)
+      get_filename_component(_rgpot_runtime_dir "${_rgpot_runtime_file}" DIRECTORY)
+      file(RELATIVE_PATH _rgpot_runtime_rel "${CMAKE_INSTALL_PREFIX}" "${_rgpot_runtime_dir}")
+      if(NOT IS_ABSOLUTE "${_rgpot_runtime_rel}" AND
+         NOT _rgpot_runtime_rel MATCHES "^\\.\\.(/|$)")
+        # CMake resolves relative install interface directories at import.
+        set(_rgpot_runtime_dir "${_rgpot_runtime_rel}")
+      endif()
+      target_link_directories(rgpot_fortran_kernels INTERFACE
+        "$<INSTALL_INTERFACE:${_rgpot_runtime_dir}>")
+    endif()
+    unset(_rgpot_runtime_file CACHE)
+  endif()
   target_link_libraries(rgpot_fortran_kernels PRIVATE
     "$<INSTALL_INTERFACE:${runtime}>")
 endforeach()
