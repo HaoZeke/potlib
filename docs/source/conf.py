@@ -57,6 +57,7 @@ Rust API (``rgpot-core``)
 # -- Options for HTML output -------------------------------------------------
 html_theme = "shibuya"
 html_static_path = ["_static"]
+html_extra_path = ["robots.txt", "llms.txt", "llms-full.txt"]
 
 html_theme_options = {
     "github_url": "https://github.com/OmniPotentRPC/rgpot",

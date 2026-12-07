@@ -1,0 +1,13 @@
+# rgpot
+
+> Cross-language potential energy surface (PES) core, Cap'n Proto RPC protocol, C/C++/Fortran/Python/Rust bindings, and XC/dispersion kernels.
+
+- Documentation: https://rgpot.rgoswami.me/
+- Source: https://github.com/OmniPotentRPC/rgpot
+- Full index: https://rgpot.rgoswami.me/llms-full.txt
+
+## Key Components
+
+- `rgpot-core`: Rust core crate with C ABI hourglass waist and Cap'n Proto schema types
+- `CppCore`: C++ potential plugins (LJ, CuH2, EAM, ExprPot, DFT-D3/D4, XcKernel, Metatomic, UMA, xTB, NWChem, CPMD)
+- Python bindings (`rgpot._core`): nanobind wheel with Fortran kernels, ExprPot, DFT-D3/D4, and XcKernel
