@@ -127,7 +127,8 @@ TEST_CASE("calculator-group C ABI exports unmangled symbols",
   REQUIRE(lib != nullptr);
   const char *missing = firstMissing(lib);
   dlclose(lib);
-  INFO("symbol missing from " << path);
+  INFO("symbol missing from " << path << ": "
+                              << (missing != nullptr ? missing : "<none>"));
   REQUIRE(missing == nullptr);
 #else
   void *self = dlopen(nullptr, RTLD_NOW);
@@ -135,7 +136,11 @@ TEST_CASE("calculator-group C ABI exports unmangled symbols",
       self == nullptr ? "dlopen(nullptr)" : firstMissing(self);
   if (self != nullptr)
     dlclose(self);
-  INFO("symbol missing from statically linked test binary: " << missing);
+  // Catch2 INFO evaluates eagerly: streaming nullptr as const char* is UB
+  // and calls strlen(nullptr) under Apple libc++, segfaulting when all
+  // symbols are found.
+  INFO("symbol missing from statically linked test binary: "
+       << (missing != nullptr ? missing : "<none>"));
   REQUIRE(missing == nullptr);
 #endif
 }

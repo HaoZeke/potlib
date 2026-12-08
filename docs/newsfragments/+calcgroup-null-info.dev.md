@@ -1,0 +1,1 @@
+Avoid streaming a null symbol name into Catch2 INFO in CalculatorGroupTest when all statically linked C ABI symbols resolve; under Apple libc++, operator<<(std::ostream&, const char*) dereferences nullptr and segfaults on macOS static meson builds. Library, CLI and crate behaviour are unchanged.
