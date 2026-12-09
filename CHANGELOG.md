@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- towncrier release notes start -->
 
+## [3.4.2](https://github.com/OmniPotentRPC/rgpot/tree/3.4.2) - 2026-12-08
+
+### Developer
+
+- Updated composite CI actions to upload-artifact v7.0.2 and download-artifact v8.0.2.
+
+
 ## [3.4.1](https://github.com/OmniPotentRPC/rgpot/tree/3.4.1) - 2026-12-08
 
 ### Added
