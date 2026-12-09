@@ -18,7 +18,6 @@ html_logo = "_static/rgpot_notext_light.webp"
 extensions = [
     "doxyrest",
     "cpplexer",
-    "myst_parser",
     "sphinx.ext.intersphinx",
     "sphinx_sitemap",
     "sphinxcontrib_rust",
