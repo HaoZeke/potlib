@@ -21,10 +21,10 @@
 typedef struct DLManagedTensorVersioned DLManagedTensorVersioned;
 #endif
 
-#define RGPOT_VERSION "3.4.0"
+#define RGPOT_VERSION "3.4.3"
 #define RGPOT_VERSION_MAJOR 3
 #define RGPOT_VERSION_MINOR 4
-#define RGPOT_VERSION_PATCH 0
+#define RGPOT_VERSION_PATCH 3
 
 /**
  * Status codes returned by all C API functions.
