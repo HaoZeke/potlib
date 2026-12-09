@@ -7,6 +7,105 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- towncrier release notes start -->
 
+## [3.4.1](https://github.com/OmniPotentRPC/rgpot/tree/3.4.1) - 2026-12-08
+
+### Added
+
+- CPMD ranks can be split into one calculator group per image.
+- Lennard-Jones, Morse, and ZBL write the Cauchy stress from the same pair force. xTB and tblite copy the virial the single point already stores.
+- `CPMDPot::selectOrbitals(key)` names the image or bead the next forces belong to and passes it to `cpmdc_session_select_orbitals`, so an engine that keeps orbitals per key starts each SCF from that image's or bead's own previous orbitals.
+- `LJConfig`, `LJClusterConfig` and `MorseConfig` take `switch_width`: a positive
+  width replaces the shifted truncation with the C^2 quintic switch
+  `S(t) = 1 - 10t^3 + 15t^4 - 6t^5` over the last `switch_width` Angstrom below
+  the cutoff, so the energy, force and curvature reach zero there. The default 0
+  keeps the shifted truncation and its cache keys.
+  `scripts/validation/pair_kernels.py` (sympy) checks every pair kernel's force
+  against `-dE/dx` and the switch's C^2 conditions;
+  `scripts/validation/quintic_switch.sollya` bounds its binary64 evaluation error.
+- `rgpot_version()`, `rgpot_version_major()`, `rgpot_version_minor()` and
+  `rgpot_version_patch()` report the version of the loaded library, so a C caller
+  can check it against the `RGPOT_VERSION*` macros of the header it compiled
+  with. `rgpot.h` carried 3.3.0 through the 3.4.0 release; `potctl release sync`
+  now stamps its macros and `potctl release assert` fails when they drift.
+- `scripts/export_uma_aoti.py` embeds `natoms`, per-element `counts` and the
+  `model`, `torch_version` and `fairchem_version` that produced the package.
+  UmaPot checks `natoms` and `counts` against every input, so a package for
+  C2H2 refuses C2H4 although both share `z_set` `[1, 6]`.
+- `scripts/export_uma_aoti.py` records which export path produced a package
+  (`export_path`), documents that torch 2.13 with fairchem-core 2.23 always takes
+  the static `make_fx` fallback, and warns when that fallback runs without
+  `--molecular-box`.
+
+### Developer
+
+- Migrated documentation to Org-mode only, removed `myst_parser`, and updated GitHub Actions artifact pins.
+
+### Changed
+
+- Every Fortran potential (SW, EDIP, Lenosky, Tersoff, EAM Al, FeHe, CuH2,
+  Water-H) keeps its neighbour table and error message in a per-instance
+  workspace and reports `Reentrancy::PerInstance` with `perImageInstances`,
+  replacing `ProcessSerial`. Separate instances evaluate on separate threads,
+  and a NEB that keeps one instance per image no longer rebuilds one shared
+  table as the images alternate (220 of 240 calls rebuilt it in a 601-atom
+  EAM aluminium NEB, 27.5 percent of its samples). The C entry points without
+  a workspace remain for the CuH2 plugin and stay process-serial.
+- LJPot, LJClusterPot, MorsePot and ZBLPot search pairs with linked cells once
+  the box holds 64 or more cells of one cutoff plus skin, so a fresh search
+  costs O(n) instead of O(n^2), and fully periodic boxes past 20000 atoms keep
+  their cached pair list. The cached force loop runs over a sorted CSR half
+  list with the periodic image recorded at build when cutoff + skin is below
+  half the box, and keeps each atom's force in registers across its row.
+  `PairListCache::accumulate` takes a radial kernel returning a `PairTerm`
+  (energy and `-V'(r)/r`) and returns the energy.
+- The EAM aluminium kernel evaluates four exponentials per neighbour entry
+  instead of up to eighteen: the density pass keeps rho(r) and rho'(r) for the
+  force pass, the shifts at the cutoff are computed once per call, and integer
+  powers and the embedding polynomial run without `pow`.
+  `scripts/validation/eam_al.py` (sympy) checks the rearranged forms and the
+  gather force against the closed form.
+- The Fortran potentials ask vesin for unsorted neighbour lists and order each
+  atom's row by partner index with two linear counting sorts, which replaces
+  vesin's global sort (10.6 percent of an EAM aluminium NEB) and keeps every
+  force sum in one order whether vesin reused its cached topology or rebuilt it.
+- `librgpot` no longer links MPI. With MPI found, the build adds `librgpot_mpi`
+  (meson dependency and pkg-config name `rgpot-mpi`) holding every MPI call of the
+  calculator groups, and `bindCalculators` or `calculatorsUseMpi` load it with
+  `dlopen` on first use through one C entry point, `rgpot_mpi_api_v1`
+  (`rgpot/calculator_mpi_abi.h`). A host that never asks for calculator groups no
+  longer maps libmpi, whose UCX load-time hooks cost 0.4 s per process start.
+  `loadCalculatorMpi`, `calculatorMpiLoaded` and `calculatorMpiLoadError` let a
+  host load it from a chosen path (or `RGPOT_MPI_LIBRARY`) and report failures.
+
+### Fixed
+
+- The Ubuntu Meson job passes -Dwith_mpi=enabled and runs calculator_group_test under mpirun with four ranks.
+- The UmaPot README and `UmaConfig::cutoff` described a `model.pt2.json`
+  sidecar that overrides the config. UmaPot reads only the metadata the exporter
+  embeds in the `.pt2`; the docs say so and list the keys it uses.
+- The result cache no longer deadlocks a bound MPI world. A potential that
+  reports the new `PotCaps::groupCollective` (`CPMDPot` does) has its cache
+  hit or miss decided jointly over its calculator through the new
+  `calculatorAgree`, so a geometry one rank holds and another misses is
+  computed on every rank of the calculator instead of leaving the missing
+  rank alone in the engine's collective.
+- UmaPot checks the charge, spin, task and composition embedded in an AOTI
+  package against its `UmaConfig` and the input atoms on every force call, and
+  throws `rgpot::UmaContractError` on a mismatch. Without the check, a config
+  whose charge or spin differs from the package's evaluates a different
+  potential energy surface and reports no error.
+- `CPMDPot::forceImpl` exchanges force errors on its calculator's communicator
+  instead of `MPI_COMM_WORLD`. A host that hands calculator groups an uneven
+  batch (two NEB endpoints on four groups) left the computing groups in that
+  world exchange while the idle groups waited in `shareFromCalculator`, and
+  every grouped run hung at its first such batch. A failure still prints on
+  every rank of the failing calculator and aborts the whole world.
+- `scripts/export_baker_uma_aoti.py` deduplicates Baker systems by exact
+  composition, charge and spin. Keying by `z_set` merged systems that share an
+  element set but not their atom counts, and their packages cannot evaluate
+  each other.
+
+
 ## [3.4.0](https://github.com/OmniPotentRPC/rgpot/tree/3.4.0) - 2026-09-30
 
 ### Added
