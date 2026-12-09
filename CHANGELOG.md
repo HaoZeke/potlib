@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- towncrier release notes start -->
 
+## [3.4.4](https://github.com/HaoZeke/potlib/tree/v3.4.4) - 2026-12-09
+
+### Developer
+
+- Synchronized `RGPOT_VERSION` in `rgpot-core/include/rgpot.h` with lockstep release metadata.
+
+
 ## [3.4.2](https://github.com/OmniPotentRPC/rgpot/tree/3.4.2) - 2026-12-08
 
 ### Developer
