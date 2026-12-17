@@ -702,7 +702,7 @@ dependencies = [
 
 [[package]]
 name = "rgpot-core"
-version = "3.4.6"
+version = "3.4.7"
 dependencies = [
  "capnp",
  "capnp-rpc",

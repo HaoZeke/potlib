@@ -1,6 +1,6 @@
 [package]
 name = "rgpot-core"
-version = "3.4.6"
+version = "3.4.7"
 edition = "2021"
 description = "Core Rust library for rgpot: RPC-based potential energy surface calculations"
 license = "MIT"
