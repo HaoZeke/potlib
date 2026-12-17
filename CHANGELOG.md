@@ -7,6 +7,197 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- towncrier release notes start -->
 
+## [3.4.4](https://github.com/HaoZeke/potlib/tree/v3.4.4) - 2026-12-09
+
+### Developer
+
+- Synchronized `RGPOT_VERSION` in `rgpot-core/include/rgpot.h` with lockstep release metadata.
+
+
+## [3.4.2](https://github.com/OmniPotentRPC/rgpot/tree/3.4.2) - 2026-12-08
+
+### Developer
+
+- Updated composite CI actions to upload-artifact v7.0.2 and download-artifact v8.0.2.
+
+
+## [3.4.1](https://github.com/OmniPotentRPC/rgpot/tree/3.4.1) - 2026-12-08
+
+### Added
+
+- CPMD ranks can be split into one calculator group per image.
+- Lennard-Jones, Morse, and ZBL write the Cauchy stress from the same pair force. xTB and tblite copy the virial the single point already stores.
+- `CPMDPot::selectOrbitals(key)` names the image or bead the next forces belong to and passes it to `cpmdc_session_select_orbitals`, so an engine that keeps orbitals per key starts each SCF from that image's or bead's own previous orbitals.
+- `LJConfig`, `LJClusterConfig` and `MorseConfig` take `switch_width`: a positive
+  width replaces the shifted truncation with the C^2 quintic switch
+  `S(t) = 1 - 10t^3 + 15t^4 - 6t^5` over the last `switch_width` Angstrom below
+  the cutoff, so the energy, force and curvature reach zero there. The default 0
+  keeps the shifted truncation and its cache keys.
+  `scripts/validation/pair_kernels.py` (sympy) checks every pair kernel's force
+  against `-dE/dx` and the switch's C^2 conditions;
+  `scripts/validation/quintic_switch.sollya` bounds its binary64 evaluation error.
+- `rgpot_version()`, `rgpot_version_major()`, `rgpot_version_minor()` and
+  `rgpot_version_patch()` report the version of the loaded library, so a C caller
+  can check it against the `RGPOT_VERSION*` macros of the header it compiled
+  with. `rgpot.h` carried 3.3.0 through the 3.4.0 release; `potctl release sync`
+  now stamps its macros and `potctl release assert` fails when they drift.
+- `scripts/export_uma_aoti.py` embeds `natoms`, per-element `counts` and the
+  `model`, `torch_version` and `fairchem_version` that produced the package.
+  UmaPot checks `natoms` and `counts` against every input, so a package for
+  C2H2 refuses C2H4 although both share `z_set` `[1, 6]`.
+- `scripts/export_uma_aoti.py` records which export path produced a package
+  (`export_path`), documents that torch 2.13 with fairchem-core 2.23 always takes
+  the static `make_fx` fallback, and warns when that fallback runs without
+  `--molecular-box`.
+
+### Developer
+
+- Migrated documentation to Org-mode only, removed `myst_parser`, and updated GitHub Actions artifact pins.
+
+### Changed
+
+- Every Fortran potential (SW, EDIP, Lenosky, Tersoff, EAM Al, FeHe, CuH2,
+  Water-H) keeps its neighbour table and error message in a per-instance
+  workspace and reports `Reentrancy::PerInstance` with `perImageInstances`,
+  replacing `ProcessSerial`. Separate instances evaluate on separate threads,
+  and a NEB that keeps one instance per image no longer rebuilds one shared
+  table as the images alternate (220 of 240 calls rebuilt it in a 601-atom
+  EAM aluminium NEB, 27.5 percent of its samples). The C entry points without
+  a workspace remain for the CuH2 plugin and stay process-serial.
+- LJPot, LJClusterPot, MorsePot and ZBLPot search pairs with linked cells once
+  the box holds 64 or more cells of one cutoff plus skin, so a fresh search
+  costs O(n) instead of O(n^2), and fully periodic boxes past 20000 atoms keep
+  their cached pair list. The cached force loop runs over a sorted CSR half
+  list with the periodic image recorded at build when cutoff + skin is below
+  half the box, and keeps each atom's force in registers across its row.
+  `PairListCache::accumulate` takes a radial kernel returning a `PairTerm`
+  (energy and `-V'(r)/r`) and returns the energy.
+- The EAM aluminium kernel evaluates four exponentials per neighbour entry
+  instead of up to eighteen: the density pass keeps rho(r) and rho'(r) for the
+  force pass, the shifts at the cutoff are computed once per call, and integer
+  powers and the embedding polynomial run without `pow`.
+  `scripts/validation/eam_al.py` (sympy) checks the rearranged forms and the
+  gather force against the closed form.
+- The Fortran potentials ask vesin for unsorted neighbour lists and order each
+  atom's row by partner index with two linear counting sorts, which replaces
+  vesin's global sort (10.6 percent of an EAM aluminium NEB) and keeps every
+  force sum in one order whether vesin reused its cached topology or rebuilt it.
+- `librgpot` no longer links MPI. With MPI found, the build adds `librgpot_mpi`
+  (meson dependency and pkg-config name `rgpot-mpi`) holding every MPI call of the
+  calculator groups, and `bindCalculators` or `calculatorsUseMpi` load it with
+  `dlopen` on first use through one C entry point, `rgpot_mpi_api_v1`
+  (`rgpot/calculator_mpi_abi.h`). A host that never asks for calculator groups no
+  longer maps libmpi, whose UCX load-time hooks cost 0.4 s per process start.
+  `loadCalculatorMpi`, `calculatorMpiLoaded` and `calculatorMpiLoadError` let a
+  host load it from a chosen path (or `RGPOT_MPI_LIBRARY`) and report failures.
+
+### Fixed
+
+- The Ubuntu Meson job passes -Dwith_mpi=enabled and runs calculator_group_test under mpirun with four ranks.
+- The UmaPot README and `UmaConfig::cutoff` described a `model.pt2.json`
+  sidecar that overrides the config. UmaPot reads only the metadata the exporter
+  embeds in the `.pt2`; the docs say so and list the keys it uses.
+- The result cache no longer deadlocks a bound MPI world. A potential that
+  reports the new `PotCaps::groupCollective` (`CPMDPot` does) has its cache
+  hit or miss decided jointly over its calculator through the new
+  `calculatorAgree`, so a geometry one rank holds and another misses is
+  computed on every rank of the calculator instead of leaving the missing
+  rank alone in the engine's collective.
+- UmaPot checks the charge, spin, task and composition embedded in an AOTI
+  package against its `UmaConfig` and the input atoms on every force call, and
+  throws `rgpot::UmaContractError` on a mismatch. Without the check, a config
+  whose charge or spin differs from the package's evaluates a different
+  potential energy surface and reports no error.
+- `CPMDPot::forceImpl` exchanges force errors on its calculator's communicator
+  instead of `MPI_COMM_WORLD`. A host that hands calculator groups an uneven
+  batch (two NEB endpoints on four groups) left the computing groups in that
+  world exchange while the idle groups waited in `shareFromCalculator`, and
+  every grouped run hung at its first such batch. A failure still prints on
+  every rank of the failing calculator and aborts the whole world.
+- `scripts/export_baker_uma_aoti.py` deduplicates Baker systems by exact
+  composition, charge and spin. Keying by `z_set` merged systems that share an
+  element set but not their atom counts, and their packages cannot evaluate
+  each other.
+
+
+## [3.4.0](https://github.com/OmniPotentRPC/rgpot/tree/3.4.0) - 2026-09-30
+
+### Added
+
+- Calculator groups report how many there are and broadcast a result from one group to every rank; the meson build takes MPI through `-Dwith_mpi=enabled`.
+
+### Developer
+
+- The twelve-rank refused calculator split calls finalizeMpiAtExit, so mpirun can exit 0 after MPI_Init.
+- The two-rank calculator share that matches calls finalizeMpiAtExit, so mpirun can exit 0 after MPI_Init.
+- mpirun -n 4 calculator_group_test checks that rank 3 holds the buffer rank 0 filled. An out-of-range calculator owner aborts every rank.
+
+### Changed
+
+- Read the engine documentation at https://cpmdc.rgoswami.me.
+
+### Fixed
+
+- A failed CPMD engine call sets an abort flag, and the exit handler calls `MPI_Abort` instead of a collective `MPI_Finalize` that peers stuck in a broadcast would never reach.
+- A force that throws on one rank is printed on every rank in that call, then MPI_Abort runs on MPI_COMM_WORLD. MPI_Finalize at exit runs only when this library called MPI_Init.
+- A release tag no longer fails when `publish.yml` has already uploaded `rgpot-core` to crates.io: `release.yml` skips `cargo publish` for a version that exists, so its GitHub release job still runs.
+- A shareFromCalculator call that cannot enter the broadcast aborts every bound rank after those ranks print the error.
+- The HTML sitemap lists each page at the site root.
+- The Morse cutoff-shift test compares `energyShift()` with an absolute tolerance at the operands' rounding scale instead of a 1e-14 relative pin on a cancelled difference, so the suite passes on aarch64 (EESSI 2026.06, Neoverse-N2), where `exp` and multiply-add contraction differ from x86 by an ulp.
+- The calculator namespace page names the rank that fills ForceOut and the first rank of a share broadcast.
+- The one-shot CPMD gradient path keeps a nine-component stress tensor when the engine computed one.
+- `CPMDPot::setParams` with byte-identical parameters keeps the engine session and its stored wavefunction; the engine loaded by `bindCalculators` stays loaded for the process; `paramsKey` fingerprints the CPMD parameters for the result cache.
+- calculatorsUseMpi follows MPI_Initialized. A refused calculator split reports the MPI_COMM_WORLD size and a negative group index.
+
+
+## [3.3.0](https://github.com/OmniPotentRPC/rgpot/tree/3.3.0) - 2026-09-28
+
+### Added
+
+- CPMD ranks can be split into one calculator group per image.
+- The new `rgpot_eindir_abi_stamp()` returns the eindir-core ABI stamp of the objective base in `rgpot_potential_t`. The generated `rgpot.h` stays valid C, with the fused evaluation cache behind an opaque pointer.
+
+### Changed
+
+- Always compile the xTB dlopen frontend (`XTBDlopen`) without `-Dwith_xtb`, matching Metatomic/NWChem: hosts ship without NEEDED `libxtb` and load `libxtb_engine.so` via `RGPOT_XTB_ENGINE` at runtime. Linked `XTBPot` and the engine plugin still require `with_xtb`. Config types moved to `XTBConfig.hpp` (no `xtb.h`). ([#53](https://github.com/OmniPotentRPC/rgpot/issues/53))
+
+### Fixed
+
+- `CPMDPot` copies `PotentialResult.stress` into `ForceOut` when the engine returns nine components.
+- RocksDB 11 builds of the cache work: `PotentialCache` opens the database through the `std::unique_ptr` `DB::Open` overload on RocksDB 10.4 and later. ([#54](https://github.com/OmniPotentRPC/rgpot/issues/54))
+- A `-Dwith_cache=true` build lists `-DRGPOT_HAS_CACHE=TRUE` and `rocksdb` in `rgpot.pc`, so consumers of the cache API find its flags and headers through pkg-config. ([#55](https://github.com/OmniPotentRPC/rgpot/issues/55))
+- Configuring rgpot, on its own or as a Meson subproject, no longer warns that `add_languages` is missing `native:`.
+- Linux wheels import without a system OpenBLAS. auditwheel repaired the real librgpot library but not the librgpot.so.3 and librgpot.so copies that _core loads, so those still named libopenblas.so.0.
+- Linux wheels vendor the OpenMP runtime: `import rgpot` no longer needs a system `libgomp.so.1`.
+- rgpot configures offline: the `potentials-schema` subproject is optional, and the two schema-sync tests run only when it is available, so `--wrap-mode=nodownload` builds no longer fail at `meson setup`.
+
+### Miscellaneous
+
+- OIDC trusted publishing on tag v* and workflow_dispatch. ([#76](https://github.com/OmniPotentRPC/rgpot/issues/76))
+
+
+## [3.2.0](https://github.com/OmniPotentRPC/rgpot/tree/3.2.0) - 2026-09-13
+
+### Added
+
+- MOPACPot dlopens the split [mopacc](https://github.com/OmniPotentRPC/mopacc)
+  engine (`libmopacc.so`, OpenMOPAC). Packed `MopacCParams`.
+  Default model is AM1.
+- NWChem RPC specifications accept basis, theory, exchange-correlation, and SCF
+  iteration controls for reproducible electronic-structure requests.
+- Skala XC is available as C++ ``SkalaPot``: NWChem DFT through ``libnwchemc``
+  with ``dft.xc`` defaulting to ``skala-1.1``. Enable with ``-Dwith_skala=true``
+  (requires ``-Dwith_rpc=true``).
+- UmaPot evaluates UMA / OMol from an AOTInductor ``.pt2`` (``scripts/export_uma_aoti.py``): vesin builds the neighbor list, the compiled graph returns energy and forces. Charge and spin are per-call tensor inputs. One ``.pt2`` is exported per composition (``merge_mole``); the sidecar records cutoff, neighbors, task, charge, spin, ``z_set``, and label. ``scripts/export_baker_uma_aoti.py`` walks Baker endpoints and deduplicates by ``(z_set, charge, spin)``. potserv accepts ``Uma:<model.pt2>`` and ``Uma:<model.pt2>:<task>``.
+
+### Fixed
+
+- CI pins snapper-fmt to v0.10.0. Latest 0.11.2 panics on UTF-8 in org files.
+- Metatomic-enabled build-tree executables locate Torch and metatomic shared
+  libraries without an ``LD_LIBRARY_PATH`` override.
+- UmaPot clears PT_GNU_STACK PF_X on AOTI wrapper.so before dlopen, so Elja-traced ``.pt2`` packages load on hosts that refuse an executable stack. ``scripts/export_uma_aoti.py`` applies the same rewrite at mint time.
+
+
 ## [3.1.2](https://github.com/OmniPotentRPC/rgpot/tree/3.1.2) - 2026-09-04
 
 ### Fixed
@@ -374,7 +565,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - NWChemPot backend: stable message-based C ABI (`nwchem_c_abi.h`), always-built frontend with `dlopen` of optional `libnwchemc`, stub ABI for CI without NWChem, Cap'n Proto `NWChemParams`/`configure @1`, and `potserv ... NWChem`.
-- CPMDPot backend: always-built frontend with `dlopen` of optional `libcpmdc` (split [`cpmdc`](https://github.com/OmniPotentRPC/cpmdc) engine), Cap'n Proto `CPMDParams` / `PotentialConfig.cpmd` / `configure`, structured `CPMDInputSection` arms, in-tree `cpmdc_fake_engine` for CI without CPMD, and `potserv ... CPMD`. Engine lookup: `CPMDC_LIBRARY`, `RGPOT_CPMDC_ENGINE`, `RGPOT_CPMD_ENGINE`, then `enginePath` on params.
+- CPMDPot backend: always-built frontend with `dlopen` of optional `libcpmdc` (split [`cpmdc`](https://github.com/OmniPotentRPC/cpmdc) engine), Cap'n Proto `CPMDParams` / `PotentialConfig.cpmd` / `configure`, structured `CPMDInputSection` arms, in-tree `cpmdc_fake_engine` for CI without CPMD, and `potserv ... CPMD`. Engine lookup: explicit `enginePath`, then `CPMDC_LIBRARY`, `RGPOT_CPMDC_ENGINE`, `RGPOT_CPMD_ENGINE`, then `libcpmdc.so` and the other default names.
 - rgpot potentials are now eindir objectives: `rgpot_potential_t` embeds eindir's `eindir_objective_t` as its first member (zero-cost IS-A), with the embedded eval/grad callbacks routed through the rgpot force callback (gradient = -force). rgpot-core consumes `eindir-core` as a shared Cargo crate rather than a prebuilt static lib, so downstream Rust consumers (e.g. `anneal-core`) can minimize an rgpot potential through `eindir_core::Objective<f64>` without a two-Rust-runtime conflict. See `docs/orgmode/howto/eindir-anneal.org`.
 
 ### Developer

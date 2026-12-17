@@ -18,7 +18,6 @@ html_logo = "_static/rgpot_notext_light.webp"
 extensions = [
     "doxyrest",
     "cpplexer",
-    "myst_parser",
     "sphinx.ext.intersphinx",
     "sphinx_sitemap",
     "sphinxcontrib_rust",
@@ -57,6 +56,7 @@ Rust API (``rgpot-core``)
 # -- Options for HTML output -------------------------------------------------
 html_theme = "shibuya"
 html_static_path = ["_static"]
+html_extra_path = ["robots.txt", "llms.txt", "llms-full.txt"]
 
 html_theme_options = {
     "github_url": "https://github.com/OmniPotentRPC/rgpot",
@@ -102,6 +102,9 @@ html_sidebars = {
 }
 
 html_baseurl = "https://rgpot.rgoswami.me/"
+# Sphinx sets language to "en". The default sitemap scheme is
+# {lang}{version}{link}, so every page would be published under /en/.
+sitemap_url_scheme = "{link}"
 
 html_css_files = [
     "custom.css",
