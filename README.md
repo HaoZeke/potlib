@@ -19,7 +19,7 @@ backend-configuration carrier:
 XC response kernels (`rgpot::XcKernel`, meson `-Dwith_xckernel=true`) are
 in-process only. They are not a `Potential`, and there is no
 `PotentialConfig.xckernel` arm: operands are collocation plus named Libxc
-arrays, not `ForceInput`. See `docs/xckernel.md`.
+arrays, not `ForceInput`. See `docs/xckernel.org`.
 `pylibxc` is not on PyPI (`pylibxc2` is an unrelated stub); use the
 conda-forge `libxc` package via `pixi install -e xckernel`.
 
@@ -153,7 +153,7 @@ RPC client types:
 <tr>
 <td class="org-left"><code>XTBPot</code></td>
 <td class="org-left"><code>XTB</code>, <code>GFNFF</code>, <code>GFN0xTB</code>, <code>GFN1xTB</code></td>
-<td class="org-left">Enable with <code>-Dwith_xtb=true</code>; use pixi env <code>xtbbld</code> or <code>tbbld</code>; linked <code>XTBPot</code> + dlopen <code>libxtb_engine.so</code> (see <code>docs/xtb_backends.md</code>)</td>
+<td class="org-left">Enable with <code>-Dwith_xtb=true</code>; use pixi env <code>xtbbld</code> or <code>tbbld</code>; linked <code>XTBPot</code> + dlopen <code>libxtb_engine.so</code> (see <code>docs/xtb_backends.org</code>)</td>
 </tr>
 
 <tr>
@@ -202,6 +202,24 @@ RPC client types:
 <td class="org-left"><code>CPMDPot</code></td>
 <td class="org-left"><code>CPMD</code></td>
 <td class="org-left">Frontend always builds; load <code>libcpmdc</code> from the split <code>cpmdc</code> project at runtime</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>UmaPot</code></td>
+<td class="org-left"><code>Uma:&lt;model.pt2&gt;</code></td>
+<td class="org-left">UMA / OMol AOTInductor <code>.pt2</code>. Vesin neighbors, one package per composition. See <code>CppCore/rgpot/UmaPot/README.md</code>.</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>SkalaPot</code></td>
+<td class="org-left"><code>Skala</code></td>
+<td class="org-left">Skala XC on NWChem DFT via <code>libnwchemc</code>.</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>MOPACPot</code></td>
+<td class="org-left"><code>MOPAC</code></td>
+<td class="org-left">Frontend always builds; load <code>libmopacc</code> from the split <a href="https://github.com/OmniPotentRPC/mopacc">mopacc</a> project at runtime (OpenMOPAC). Packed params. Default model AM1.</td>
 </tr>
 </tbody>
 </table>

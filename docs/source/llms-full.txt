@@ -1,0 +1,14 @@
+# rgpot — Full Documentation Index
+
+> Cross-language potential energy surface (PES) core, Cap'n Proto RPC protocol, C/C++/Fortran/Python/Rust bindings, and XC/dispersion kernels.
+
+- Documentation: https://rgpot.rgoswami.me/
+- Source: https://github.com/OmniPotentRPC/rgpot
+- Build systems: Meson, CMake, Cargo, Pixi, meson-python (`rgpot`)
+
+## Architecture & Interfaces
+
+- Rust crate (`rgpot-core`): typed potential metadata, Cap'n Proto wire protocol, and C ABI surface
+- C++ core (`CppCore`): native potential plugins including Lennard-Jones, Stillinger-Weber, EDIP, Lenosky, Tersoff, EAM, CuH2, water, OpenMM Lepton `ExprPot`, Grimme DFT-D3/D4, `XcKernel`, Metatomic, UMA, xTB, and direct `dlopen` quantum chemistry engines (`nwchemc`, `cpmdc`)
+- Python wheels (`rgpot`): built via `meson-python` and `nanobind` with bundled Fortran kernels, dispersion terms, and expression algebra
+- Ecosystem integration: designed for eOn (`https://eondocs.org/`), GPRidge (`https://gpridge.rgoswami.me/`), and rgpycrumbs (`https://rgpycrumbs.rgoswami.me/`)

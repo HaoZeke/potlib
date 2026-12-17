@@ -1,7 +1,7 @@
 project(
     'rgpot',
     'cpp',
-    version: '3.1.2',
+    version: '3.4.4',
     default_options: ['warning_level=2', 'cpp_std=c++20'],
 )
 # IMPORTANT!! warning_level=3 passes -fimplicit-none
@@ -36,7 +36,7 @@ if host_system == 'darwin'
 endif
 
 # Languages
-add_languages('c', required: true)
+add_languages('c', required: true, native: false)
 # Fortran pot kernels on all hosts where a compiler is available. On
 # Darwin/CI, pair with system clang++ (not conda arm64-apple-darwin20 clang)
 # so C++ targets link the host SDK.
@@ -51,6 +51,7 @@ else
     has_fortran = add_languages(
         'fortran',
         required: _fortran_pots_opt.enabled(),
+        native: false,
     )
 endif
 fc = disabler()
@@ -214,7 +215,9 @@ if has_fortran
             )
             if _pf.returncode() == 0
                 _rt_path = _pf.stdout().strip()
-                if _rt_path != _cand and _fs_rt.is_absolute(_rt_path) and _fs_rt.exists(_rt_path)
+                if _rt_path != _cand and _fs_rt.is_absolute(_rt_path) and _fs_rt.exists(
+                    _rt_path,
+                )
                     fortran_rt_deps += declare_dependency(link_args: [_rt_path])
                     message('fortran runtime (compiler file): ' + _rt_path)
                     break
@@ -627,14 +630,17 @@ if get_option('with_rust_core')
 endif
 
 # --------------------- Projects
-_incdirs += [include_directories('CppCore')]
+_incdirs += [include_directories('CppCore'), include_directories('include')]
 subdir('CppCore')
-rgpot_dep = declare_dependency(
-    include_directories: _incdirs,
-    link_with: _linkto,
-    compile_args: _args,
-    dependencies: _deps,
-)
+rgpot_has_rpc = _rpc_stack
+if get_option('with_rpc_client_only')
+    rgpot_dep = declare_dependency(
+        include_directories: _incdirs,
+        link_with: _linkto,
+        compile_args: _args,
+        dependencies: _deps + [ptlrpc_dep],
+    )
+endif
 
 # --------------------- Python package (pip install rgpot)
 if get_option('with_python')
