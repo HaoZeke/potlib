@@ -3,6 +3,7 @@
 // wrapper.so does not need an executable stack (Elja inductor output
 // on a kernel that refuses mprotect(PROT_EXEC) on the stack).
 
+#include <atomic>
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
@@ -346,17 +347,29 @@ inline void write_all(const std::string &path,
       fs::remove(directory, ignored);
     }
   } publication;
-  // Directory creation reserves a private publication slot across processes
-  // and threads. Only a closed, complete file is renamed to the shared path.
-  for (std::size_t slot = 0; !publication.owned; ++slot) {
+  // Each publication takes a fresh directory. Reusing slot 0 races on
+  // Windows: CreateDirectory of a name another thread is deleting returns
+  // "cannot find the file specified" instead of file-exists.
+  static std::atomic<std::uint64_t> publication_slots{0};
+  std::error_code reserve_error;
+  for (int attempt = 0; !publication.owned && attempt < 32; ++attempt) {
+    const auto slot =
+        publication_slots.fetch_add(1, std::memory_order_relaxed);
     publication.directory = path + ".tmp." + std::to_string(slot);
     publication.payload = publication.directory / "payload.pt2";
     std::error_code error;
     publication.owned = fs::create_directory(publication.directory, error);
-    if (error && error != std::errc::file_exists)
-      throw std::runtime_error("UmaPot: cannot reserve publication for " +
-                               path + ": " + error.message());
+    if (publication.owned)
+      break;
+    reserve_error = error;
+    if (error && error != std::errc::file_exists &&
+        error != std::errc::no_such_file_or_directory &&
+        error != std::errc::permission_denied)
+      break;
   }
+  if (!publication.owned)
+    throw std::runtime_error("UmaPot: cannot reserve publication for " +
+                             path + ": " + reserve_error.message());
   const std::string tmp = publication.payload.string();
   {
     std::ofstream out(tmp, std::ios::binary | std::ios::trunc);

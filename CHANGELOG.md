@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- towncrier release notes start -->
 
+## [3.4.7](https://github.com/HaoZeke/potlib/tree/v3.4.7) - 2026-12-17
+
+### Fixed
+
+- Each AOTI publication reserves a fresh temporary directory. Reusing the
+  first slot raced on Windows: creating a directory another writer was
+  deleting returned "cannot find the file specified" and failed
+  `AotiPublicationTest`.
+
 ## [3.4.6](https://github.com/HaoZeke/potlib/tree/v3.4.6) - 2026-12-17
 
 ### Fixed
