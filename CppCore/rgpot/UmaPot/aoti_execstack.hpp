@@ -13,6 +13,16 @@
 #include <system_error>
 #include <vector>
 
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+#endif
+
 namespace rgpot {
 namespace aoti_execstack {
 
@@ -232,6 +242,37 @@ inline bool scan_or_clear_pt2(uint8_t *buf, size_t n, bool write) {
 }
 
 inline std::vector<uint8_t> read_all(const std::string &path) {
+#ifdef _WIN32
+  // Share delete so a publisher can replace the path while this read
+  // still holds the previous complete file.
+  const std::wstring wide = std::filesystem::path(path).wstring();
+  HANDLE handle = CreateFileW(
+      wide.c_str(), GENERIC_READ,
+      FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr,
+      OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+  if (handle == INVALID_HANDLE_VALUE)
+    throw std::runtime_error("UmaPot: cannot read AOTI package " + path);
+  struct CloseHandleGuard {
+    HANDLE handle;
+    ~CloseHandleGuard() { CloseHandle(handle); }
+  } guard{handle};
+  LARGE_INTEGER size{};
+  if (!GetFileSizeEx(handle, &size) || size.QuadPart < 0)
+    throw std::runtime_error("UmaPot: cannot read AOTI package " + path);
+  std::vector<uint8_t> buf(static_cast<size_t>(size.QuadPart));
+  size_t offset = 0;
+  while (offset < buf.size()) {
+    const size_t remain = buf.size() - offset;
+    const DWORD chunk =
+        remain > 1u << 20 ? DWORD(1u << 20) : static_cast<DWORD>(remain);
+    DWORD got = 0;
+    if (!ReadFile(handle, buf.data() + offset, chunk, &got, nullptr) ||
+        got == 0)
+      throw std::runtime_error("UmaPot: short read of AOTI package " + path);
+    offset += got;
+  }
+  return buf;
+#else
   std::ifstream in(path, std::ios::binary);
   if (!in)
     throw std::runtime_error("UmaPot: cannot read AOTI package " + path);
@@ -243,6 +284,7 @@ inline std::vector<uint8_t> read_all(const std::string &path) {
                      static_cast<std::streamsize>(sz)))
     throw std::runtime_error("UmaPot: short read of AOTI package " + path);
   return buf;
+#endif
 }
 
 inline void write_all(const std::string &path,
@@ -286,11 +328,23 @@ inline void write_all(const std::string &path,
     if (!out)
       throw std::runtime_error("UmaPot: cannot close " + tmp);
   }
+#ifdef _WIN32
+  // std::filesystem::rename refuses to replace an existing file on
+  // Windows, and an open reader without share-delete returns access denied.
+  const std::wstring from = std::filesystem::path(tmp).wstring();
+  const std::wstring to = std::filesystem::path(path).wstring();
+  if (!MoveFileExW(from.c_str(), to.c_str(),
+                   MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH))
+    throw std::runtime_error(
+        "UmaPot: cannot publish " + path + ": " +
+        std::system_category().message(static_cast<int>(GetLastError())));
+#else
   std::error_code ec;
   std::filesystem::rename(tmp, path, ec);
   if (ec)
     throw std::runtime_error("UmaPot: cannot publish " + path + ": " +
                              ec.message());
+#endif
 }
 
 inline std::string cache_path_for(const std::string &src) {

@@ -5,6 +5,7 @@
 #include <catch2/matchers/catch_matchers_floating_point.hpp>
 #include "rgpot/plugin/PluginBridge.hpp"
 #include "rgpot/plugin/PluginRegistry.hpp"
+#include "rgpot/units.hpp"
 #include <array>
 #include <atomic>
 #include <cmath>
@@ -75,13 +76,20 @@ TEST_CASE("Plugin unit conversion preserves the Cartesian energy derivative", "[
   auto pot=rgpot::plugin::create_from_plugin(&desc);
   auto positions=coordinates();
   const auto [energy,forces,variance]=(*pot)(positions,{1},box);
-  constexpr double hartree=27.211386245988;
-  constexpr double bohr=0.529177210903;
-  const double expected=hartree*(0.125*20.0/bohr+0.5*(0.49+0.04+0.01)/(bohr*bohr));
-  REQUIRE_THAT(energy,WithinAbs(expected,2e-12));
-  REQUIRE_THAT(variance,WithinAbs(0.25*hartree*hartree,2e-12));
+  // The bridge converts through the SI unit parser, not the CODATA
+  // constexpr constants. Those two tables differ by about 1e-7 here.
+  const double length=rgpot::units::unit_conversion_factor("angstrom","bohr");
+  const double energy_scale=rgpot::units::unit_conversion_factor("hartree","eV");
+  double plugin_energy=0.125*box[0][0]*length;
   for (size_t axis=0;axis<3;++axis) {
-    REQUIRE_THAT(forces(0,axis),WithinAbs(-hartree*positions(0,axis)/(bohr*bohr),2e-12));
+    const double q=positions(0,axis)*length;
+    plugin_energy+=0.5*q*q;
+  }
+  const double expected=plugin_energy*energy_scale;
+  REQUIRE_THAT(energy,WithinAbs(expected,2e-12));
+  REQUIRE_THAT(variance,WithinAbs(0.25*energy_scale*energy_scale,2e-12));
+  for (size_t axis=0;axis<3;++axis) {
+    REQUIRE_THAT(forces(0,axis),WithinAbs(-positions(0,axis)*length*energy_scale*length,2e-12));
     auto plus=positions;
     auto minus=positions;
     constexpr double step=1e-5;

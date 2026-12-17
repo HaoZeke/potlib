@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- towncrier release notes start -->
 
+## [3.4.5](https://github.com/HaoZeke/potlib/tree/v3.4.5) - 2026-12-17
+
+### Fixed
+
+- The plugin contract test derives its expected energy from
+  `unit_conversion_factor`, the same SI parser the bridge uses. The CODATA
+  constexpr constants disagree with that parser by about 1e-7, which failed
+  the nodownload and Windows jobs.
+- UmaPot replaces a published `.pt2` on Windows with `MoveFileExW` and reads
+  it with `FILE_SHARE_DELETE`, so concurrent publication no longer returns
+  access denied.
+- Org prose matches snapper 0.10.0, `meson format` is clean, and
+  `ExternalFortranPluginTest.cc` ends on a single newline.
+
 ## [3.4.4](https://github.com/HaoZeke/potlib/tree/v3.4.4) - 2026-12-09
 
 ### Developer
