@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- towncrier release notes start -->
 
+## [3.4.6](https://github.com/HaoZeke/potlib/tree/v3.4.6) - 2026-12-17
+
+### Fixed
+
+- Publishing an AOTI `.pt2` on Windows uses `FileRenameInfoEx` with POSIX
+  semantics. `MoveFileExW` returns access denied while a share-delete reader
+  still holds the previous file, which failed `AotiPublicationTest` on the
+  MSVC CI leg.
+- `CppCore/meson.build` lists the plugin sources in the order Meson 1.10.1
+  `meson format` writes, which is the formatter the prek job runs.
+
 ## [3.4.5](https://github.com/HaoZeke/potlib/tree/v3.4.5) - 2026-12-17
 
 ### Fixed
