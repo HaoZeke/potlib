@@ -1,0 +1,1654 @@
+.. _global:
+.. index:: pair: namespace; global
+
+Global Namespace
+================
+
+.. toctree::
+	:hidden:
+
+	namespace_cache.rst
+	namespace_fortranpots.rst
+	namespace_plugin.rst
+	namespace_plugin-2.rst
+	namespace_rgpot.rst
+	namespace_rgpot-2.rst
+	namespace_rgpot-3.rst
+	namespace_rgpot-4.rst
+	namespace_rgpot-5.rst
+	namespace_rgpot-6.rst
+	namespace_rgpot-7.rst
+	namespace_rgpot-8.rst
+	namespace_rgpot-9.rst
+	namespace_rgpot-10.rst
+	namespace_rgpot-11.rst
+	namespace_rgpot-12.rst
+	namespace_rgpot-13.rst
+	namespace_rgpot_cuh2.rst
+	namespace_rgpot_cuh2_capi.rst
+	namespace_rgpot_eam_al.rst
+	namespace_rgpot_eam_al_capi.rst
+	namespace_rgpot_edip.rst
+	namespace_rgpot_edip_capi.rst
+	namespace_rgpot_fehe.rst
+	namespace_rgpot_fehe_capi.rst
+	namespace_rgpot_ferror.rst
+	namespace_rgpot_kinds.rst
+	namespace_rgpot_lenosky.rst
+	namespace_rgpot_lenosky_capi.rst
+	namespace_rgpot_neighbors.rst
+	namespace_rgpot_sw.rst
+	namespace_rgpot_sw_capi.rst
+	namespace_rgpot_tersoff.rst
+	namespace_rgpot_tersoff_capi.rst
+	namespace_rgpot_water_h.rst
+	namespace_rgpot_water_h_capi.rst
+	namespace_rgpot_workspace.rst
+	namespace_std.rst
+	namespace_string_literals.rst
+	namespace_vesin.rst
+	namespace_xckernel.rst
+	enum_CPMDCFeatureKind.rst
+	enum_rgpot_engine_acquire_reason.rst
+	enum_rgpot_plugin_caps_t.rst
+	enum_rgpot_plugin_status_t.rst
+	struct_CPMDCFeatureEntry.rst
+	struct_CPMDCResult.rst
+	struct_MopacCParams.rst
+	struct_MopacCResult.rst
+	struct_NWChemCResult.rst
+	struct_RgpotEngineCallbacks.rst
+	struct_RgpotEngineGprGate.rst
+	struct_RgpotEngineNeighborOptions.rst
+	struct_RgpotEnginePot.rst
+	struct_RgpotMtaConfig.rst
+	struct_RgpotMtaPot.rst
+	struct_RgpotXtbConfig.rst
+	struct_RgpotXtbPot.rst
+	struct_eindir_abi_stamp_t.rst
+	struct_eindir_objective_t.rst
+	struct_rgpot_mpi_api_t.rst
+	struct_rgpot_mpi_group_t.rst
+	struct_rgpot_plugin_descriptor_t.rst
+	struct_rgpot_plugin_input_t.rst
+	struct_rgpot_plugin_output_t.rst
+	class_AtomMatrix.rst
+	class_GenericPotImpl.rst
+	class_PotClient.rst
+
+Overview
+~~~~~~~~
+
+
+
+
+.. ref-code-block:: cpp
+	:class: doxyrest-overview-code-block
+
+	
+	// namespaces
+
+	namespace :ref:`cache<doxid-namespacergpot_1_1cache_1_1_0d261167336225376374140272062266340312002227136254>`;
+	namespace :ref:`fortranpots<doxid-namespacergpot_1_1fortranpots_1_1_0d017001224324206200337367221155254133040031122062>`;
+	namespace :ref:`plugin<doxid-namespacergpot_1_1plugin_1_1_0d074353006046316056125133311173326117274224055170>`;
+	namespace :ref:`plugin<doxid-namespacergpot_1_1plugin_1_1_0d173253327115127344356305210034204005374022247317>`;
+	namespace :ref:`rgpot<doxid-namespacergpot_1_1_0d346301061146142077127217320160222115154062166171>`;
+	namespace :ref:`rgpot<doxid-namespacergpot_1_1_0d364340043037035135215131234013203140115136056347>`;
+	namespace :ref:`rgpot<doxid-namespacergpot>`;
+		namespace :ref:`rgpot::abi<doxid-namespacergpot_1_1abi>`;
+		namespace :ref:`rgpot::aoti_execstack<doxid-namespacergpot_1_1aoti__execstack>`;
+		namespace :ref:`rgpot::cache<doxid-namespacergpot_1_1cache>`;
+		namespace :ref:`rgpot::details<doxid-namespacergpot_1_1details>`;
+		namespace :ref:`rgpot::fortranpots<doxid-namespacergpot_1_1fortranpots>`;
+		namespace :ref:`rgpot::nlist<doxid-namespacergpot_1_1nlist>`;
+		namespace :ref:`rgpot::plugin<doxid-namespacergpot_1_1plugin>`;
+			namespace :ref:`rgpot::plugin::detail<doxid-namespacergpot_1_1plugin_1_1detail>`;
+			namespace :ref:`rgpot::plugin::dynlib<doxid-namespacergpot_1_1plugin_1_1dynlib>`;
+		namespace :ref:`rgpot::tools<doxid-namespacergpot_1_1tools>`;
+		namespace :ref:`rgpot::types<doxid-namespacergpot_1_1types>`;
+			namespace :ref:`rgpot::types::adapt<doxid-namespacergpot_1_1types_1_1adapt>`;
+				namespace :ref:`rgpot::types::adapt::capnp<doxid-namespacergpot_1_1types_1_1adapt_1_1capnp>`;
+				namespace :ref:`rgpot::types::adapt::eigen<doxid-namespacergpot_1_1types_1_1adapt_1_1eigen>`;
+				namespace :ref:`rgpot::types::adapt::xtensor<doxid-namespacergpot_1_1types_1_1adapt_1_1xtensor>`;
+		namespace :ref:`rgpot::uma<doxid-namespacergpot_1_1uma>`;
+		namespace :ref:`rgpot::units<doxid-namespacergpot_1_1units>`;
+		namespace :ref:`rgpot::vesin_compat<doxid-namespacergpot_1_1vesin__compat>`;
+	namespace :ref:`rgpot<doxid-namespacergpot_1_1_0d337352007255267004147224254224242242326302051001>`;
+	namespace :ref:`rgpot<doxid-namespacergpot_1_1_0d145167115207357141062124300273234306165133267174>`;
+	namespace :ref:`rgpot<doxid-namespacergpot_1_1_0d313044231245255167144270007377336063024373151375>`;
+	namespace :ref:`rgpot<doxid-namespacergpot_1_1_0d120034326304317355202070362054131335227273355103>`;
+	namespace :ref:`rgpot<doxid-namespacergpot_1_1_0d030311243032225121222324141211321036320155111122>`;
+	namespace :ref:`rgpot<doxid-namespacergpot_1_1_0d001026066302245075326165043057056171113301022163>`;
+	namespace :ref:`rgpot<doxid-namespacergpot_1_1_0d064232103046260025377045261373072326147161333042>`;
+	namespace :ref:`rgpot<doxid-namespacergpot_1_1_0d031337317006200233164153001375316211023054131326>`;
+	namespace :ref:`rgpot<doxid-namespacergpot_1_1_0d073250274327216307175236064132335300352057017020>`;
+	namespace :ref:`rgpot<doxid-namespacergpot_1_1_0d074056026306035374365244261052156153150246157020>`;
+	namespace :ref:`rgpot_cuh2<doxid-namespacergpot__cuh2>`;
+	namespace :ref:`rgpot_cuh2_capi<doxid-namespacergpot__cuh2__capi>`;
+	namespace :ref:`rgpot_eam_al<doxid-namespacergpot__eam__al>`;
+	namespace :ref:`rgpot_eam_al_capi<doxid-namespacergpot__eam__al__capi>`;
+	namespace :ref:`rgpot_edip<doxid-namespacergpot__edip>`;
+	namespace :ref:`rgpot_edip_capi<doxid-namespacergpot__edip__capi>`;
+	namespace :ref:`rgpot_fehe<doxid-namespacergpot__fehe>`;
+	namespace :ref:`rgpot_fehe_capi<doxid-namespacergpot__fehe__capi>`;
+	namespace :ref:`rgpot_ferror<doxid-namespacergpot__ferror>`;
+	namespace :ref:`rgpot_kinds<doxid-namespacergpot__kinds>`;
+	namespace :ref:`rgpot_lenosky<doxid-namespacergpot__lenosky>`;
+	namespace :ref:`rgpot_lenosky_capi<doxid-namespacergpot__lenosky__capi>`;
+	namespace :ref:`rgpot_neighbors<doxid-namespacergpot__neighbors>`;
+	namespace :ref:`rgpot_sw<doxid-namespacergpot__sw>`;
+	namespace :ref:`rgpot_sw_capi<doxid-namespacergpot__sw__capi>`;
+	namespace :ref:`rgpot_tersoff<doxid-namespacergpot__tersoff>`;
+	namespace :ref:`rgpot_tersoff_capi<doxid-namespacergpot__tersoff__capi>`;
+	namespace :ref:`rgpot_water_h<doxid-namespacergpot__water__h>`;
+	namespace :ref:`rgpot_water_h_capi<doxid-namespacergpot__water__h__capi>`;
+	namespace :ref:`rgpot_workspace<doxid-namespacergpot__workspace>`;
+	namespace :ref:`std<doxid-namespacestd>`;
+	namespace :ref:`string_literals<doxid-namespacestd_1_1string__literals>`;
+	namespace :ref:`vesin<doxid-namespacevesin>`;
+		namespace :ref:`vesin::cpu<doxid-namespacevesin_1_1cpu>`;
+	namespace :ref:`xckernel<doxid-namespacexckernel>`;
+
+	// typedefs
+
+	typedef struct rgpot_mpi_group_t :target:`rgpot_mpi_group_t<doxid-calculator__mpi__abi_8h_1a138f6f574a4246887c8ad6a099db9cdb>`;
+	typedef struct rgpot_mpi_api_t :target:`rgpot_mpi_api_t<doxid-calculator__mpi__abi_8h_1ae8d958132d69870796b8ce496cb647d7>`;
+	typedef const :ref:`rgpot_mpi_api_t<doxid-structrgpot__mpi__api__t>`* (*:target:`rgpot_mpi_api_fn<doxid-calculator__mpi__abi_8h_1a1ef35a35b112c3c2a0ba192d2cc68056>`)(void);
+	typedef struct CPMDCResult :ref:`CPMDCResult<doxid-cpmd__c__abi_8h_1a624f3d7d040e783aef1536f49e2a43ca>`;
+	typedef struct :ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>` :ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`;
+	typedef enum CPMDCFeatureKind :target:`CPMDCFeatureKind<doxid-cpmd__c__abi_8h_1ab8efa8b96095d9bcb86951f47cdf3ddd>`;
+	typedef struct CPMDCFeatureEntry :target:`CPMDCFeatureEntry<doxid-cpmd__c__abi_8h_1a78e933e2bdea5d5a752302a384a3137b>`;
+	typedef struct RgpotEnginePot :target:`RgpotEnginePot<doxid-engine__c__abi_8h_1a877587fc7dcf577a3a8d2d44c45672b8>`;
+
+	typedef int (*:ref:`rgpot_engine_coord_transform<doxid-engine__c__abi_8h_1ab4f545283d91eb3fa1a596ecffe36568>`)(
+		void *user,
+		long nAtoms,
+		double *positions,
+		double *box
+		);
+
+	typedef struct RgpotMtaPot :target:`RgpotMtaPot<doxid-metatomic__c__abi_8h_1a0b390572334b63f7e4a35cee4c75df64>`;
+	typedef struct RgpotMtaConfig :ref:`RgpotMtaConfig<doxid-metatomic__c__abi_8h_1a5f3ddc99188390e16bcefecd044cd132>`;
+	typedef struct MopacCParams :target:`MopacCParams<doxid-mopac__c__abi_8h_1a66de021ef1748a34fb44f164f40de1cd>`;
+	typedef struct MopacCResult :target:`MopacCResult<doxid-mopac__c__abi_8h_1a359c257078747dbc28052d3314b8da59>`;
+	typedef struct NWChemCResult :ref:`NWChemCResult<doxid-nwchem__c__abi_8h_1a7ebd0cbe28327ac32f7726770f826961>`;
+	typedef struct PotClient :ref:`PotClient<doxid-pot__bridge_8h_1ad15494aa275bd98047b204d29533f6ba>`;
+	typedef struct RgpotXtbPot :target:`RgpotXtbPot<doxid-xtb__c__abi_8h_1a37b502b1326e503b40aced0b4726dffb>`;
+	typedef struct RgpotXtbConfig :target:`RgpotXtbConfig<doxid-xtb__c__abi_8h_1a1786d9f1df089ee1d5b41e1389567afe>`;
+	typedef struct eindir_objective_t :target:`eindir_objective_t<doxid-eindir__abi_8hpp_1a2cd0da5d11e8702270a9a1f4ad8e2256>`;
+	typedef struct eindir_abi_stamp_t :target:`eindir_abi_stamp_t<doxid-eindir__abi_8hpp_1af98f5d743d120e3f73a6e524045f6b12>`;
+	typedef enum rgpot_plugin_status_t :target:`rgpot_plugin_status_t<doxid-plugin_8h_1a78f06d449570a1b0a9f4f73f03264e40>`;
+	typedef enum rgpot_plugin_caps_t :target:`rgpot_plugin_caps_t<doxid-plugin_8h_1a8d5b357b452188c5d2d8c49cafafe616>`;
+	typedef struct rgpot_plugin_input_t :target:`rgpot_plugin_input_t<doxid-plugin_8h_1a5dfe8cbd36f6932fcb5ca063233ac420>`;
+	typedef struct rgpot_plugin_output_t :target:`rgpot_plugin_output_t<doxid-plugin_8h_1a784cab91c95849d6def2a6cbed652955>`;
+	typedef struct rgpot_plugin_instance :target:`rgpot_plugin_instance<doxid-plugin_8h_1a1f234b9095072836be99fad25ad3eecc>`;
+
+	typedef rgpot_plugin_status_t (*:target:`rgpot_plugin_create_fn<doxid-plugin_8h_1aa03269493b9cd964d4c0c21e7c913f4f>`)(
+		const char *config_json,
+		rgpot_plugin_instance **out
+		);
+
+	typedef rgpot_plugin_status_t (*:target:`rgpot_plugin_calculate_fn<doxid-plugin_8h_1a3442a4bb46fdeeb71e021d7505136ad1>`)(
+		rgpot_plugin_instance *instance,
+		const rgpot_plugin_input_t *input,
+		rgpot_plugin_output_t *output
+		);
+
+	typedef void (*:target:`rgpot_plugin_destroy_fn<doxid-plugin_8h_1a5f6f43dbeda03521d85e1a7bf904a2d9>`)(rgpot_plugin_instance *instance);
+	typedef uint32_t (*:target:`rgpot_plugin_capabilities_fn<doxid-plugin_8h_1a1b42c3987d883dd92d911f73d1cb107f>`)(const rgpot_plugin_instance *instance);
+	typedef const char* (*:target:`rgpot_plugin_last_error_fn<doxid-plugin_8h_1a9a6c44157d29b55a2bdcf652abe6b4a2>`)(const rgpot_plugin_instance *instance);
+	typedef struct rgpot_plugin_descriptor_t :target:`rgpot_plugin_descriptor_t<doxid-plugin_8h_1af4177f0b4a7e3044f2333b98096fc3b5>`;
+	typedef const :ref:`rgpot_plugin_descriptor_t<doxid-structrgpot__plugin__descriptor__t>`* (*:target:`rgpot_plugin_init_fn<doxid-plugin_8h_1a23a5a0bc30df2871caf2e7739c8465c6>`)(void);
+
+	// enums
+
+	enum {
+	    :target:`RGPOT_XTB_METHOD_GFNFF<doxid-xtb__c__abi_8h_1a2b1a168a9da41fa63b7bcaf53e9872fea08d7c287ff5a1e4d66e1e91afa31a251>` = 0,
+	    :target:`RGPOT_XTB_METHOD_GFN0<doxid-xtb__c__abi_8h_1a2b1a168a9da41fa63b7bcaf53e9872fead7612a0284242d4a93795ee24a14fa8d>`  = 1,
+	    :target:`RGPOT_XTB_METHOD_GFN1<doxid-xtb__c__abi_8h_1a2b1a168a9da41fa63b7bcaf53e9872fea2311c7e1404180d7eb1d8ef0c8249e2a>`  = 2,
+	    :target:`RGPOT_XTB_METHOD_GFN2<doxid-xtb__c__abi_8h_1a2b1a168a9da41fa63b7bcaf53e9872fead259bae7d981be9a386a4a73e098b70f>`  = 3,
+	};
+
+	enum :ref:`CPMDCFeatureKind<doxid-cpmd__c__abi_8h_1af730055345a93286960ba9ef1a3f05b2>`;
+	enum :ref:`rgpot_engine_acquire_reason<doxid-engine__c__abi_8h_1a0de09379b1e277b837472f09146bffef>`;
+	enum :ref:`rgpot_plugin_caps_t<doxid-plugin_8h_1a7df2183b0ca1d11b867b12962ba06303>`;
+	enum :ref:`rgpot_plugin_status_t<doxid-plugin_8h_1a2c97aed5acd2481502d9f1a54718c2ee>`;
+
+	// structs
+
+	struct :ref:`CPMDCFeatureEntry<doxid-struct_c_p_m_d_c_feature_entry>`;
+	struct :ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>`;
+	struct :ref:`MopacCParams<doxid-struct_mopac_c_params>`;
+	struct :ref:`MopacCResult<doxid-struct_mopac_c_result>`;
+	struct :ref:`NWChemCResult<doxid-struct_n_w_chem_c_result>`;
+	struct :ref:`RgpotEngineCallbacks<doxid-struct_rgpot_engine_callbacks>`;
+	struct :ref:`RgpotEngineGprGate<doxid-struct_rgpot_engine_gpr_gate>`;
+	struct :ref:`RgpotEngineNeighborOptions<doxid-struct_rgpot_engine_neighbor_options>`;
+	struct :ref:`RgpotEnginePot<doxid-struct_rgpot_engine_pot>`;
+	struct :ref:`RgpotMtaConfig<doxid-struct_rgpot_mta_config>`;
+	struct :ref:`RgpotMtaPot<doxid-struct_rgpot_mta_pot>`;
+	struct :ref:`RgpotXtbConfig<doxid-struct_rgpot_xtb_config>`;
+	struct :ref:`RgpotXtbPot<doxid-struct_rgpot_xtb_pot>`;
+	struct :ref:`eindir_abi_stamp_t<doxid-structeindir__abi__stamp__t>`;
+	struct :ref:`eindir_objective_t<doxid-structeindir__objective__t>`;
+	struct :ref:`rgpot_mpi_api_t<doxid-structrgpot__mpi__api__t>`;
+	struct :ref:`rgpot_mpi_group_t<doxid-structrgpot__mpi__group__t>`;
+	struct :ref:`rgpot_plugin_descriptor_t<doxid-structrgpot__plugin__descriptor__t>`;
+	struct :ref:`rgpot_plugin_input_t<doxid-structrgpot__plugin__input__t>`;
+	struct :ref:`rgpot_plugin_output_t<doxid-structrgpot__plugin__output__t>`;
+
+	// classes
+
+	class :ref:`AtomMatrix<doxid-class_atom_matrix>`;
+	class :ref:`GenericPotImpl<doxid-class_generic_pot_impl>`;
+	class :ref:`PotClient<doxid-struct_pot_client>`;
+
+	// global variables
+
+	static const :ref:`CPMDCFeatureEntry<doxid-struct_c_p_m_d_c_feature_entry>` :target:`g_features<doxid-cpmd__c__abi__stub_8c_1a9cf3ddf52a7a4d9d9c60222bd80ec58c>`[];
+	size_t :target:`config_len<doxid-engine__c__abi_8h_1aa6d442e10a4b386c3e022281ed6c7c64>`;
+	size_t char* :target:`errbuf<doxid-engine__c__abi_8h_1ac61ae7506e275306422e8e85edba4952>`;
+	size_t char size_t :target:`errlen<doxid-engine__c__abi_8h_1ab4accd2233c12ab8d91a7bf5c9373152>`;
+	long :target:`nAtoms<doxid-engine__c__abi_8h_1af851196e034632936f30c8a9d55fafd3>`;
+	long const double* :target:`positions<doxid-engine__c__abi_8h_1ae25e9aedb74afd23692cd8410260a343>`;
+	long const double const int* :target:`atomicNrs<doxid-engine__c__abi_8h_1aeaa434c0c04bf3b5aad49ca1bc384b3a>`;
+	long const double const int double* :target:`forces<doxid-engine__c__abi_8h_1a3201f597d57995c04bcd7fa048bb490e>`;
+	long const double const int double double* :target:`energy<doxid-engine__c__abi_8h_1a1b6a00e3dc8a6c1560f95c3e4c529884>`;
+	long const double const int double double double* :target:`variance<doxid-engine__c__abi_8h_1ac7007adf191d5924b65f55f8d8d67006>`;
+	long const double const int double double double const double* :target:`box<doxid-engine__c__abi_8h_1a457eec3aafb3887047af8a00ed2c8593>`;
+	long const double const int double double double const double :ref:`rgpot_engine_coord_transform<doxid-engine__c__abi_8h_1ab4f545283d91eb3fa1a596ecffe36568>` :target:`transform<doxid-engine__c__abi_8h_1af156a1195e93b2c84554cab13e4f4209>`;
+	long const double const int double double double const double :ref:`rgpot_engine_coord_transform<doxid-engine__c__abi_8h_1ab4f545283d91eb3fa1a596ecffe36568>` void* :target:`transform_user<doxid-engine__c__abi_8h_1a32d49f105a627171ba5d0f481d33acff>`;
+	long :target:`nSystems<doxid-engine__c__abi_8h_1ade850e82989036a5b343c7c5b7e775f0>`;
+	long long const double const int double double* :target:`energies<doxid-engine__c__abi_8h_1a1fc91860b966f8a74b5abc7ad79b1a73>`;
+	long long const double const int double double double* :target:`variances<doxid-engine__c__abi_8h_1a864a7c4682a66e8a2daa028b8955176c>`;
+	long long const double const int double double double const double* :target:`boxes<doxid-engine__c__abi_8h_1a698b5f0842d226bd3d4b3ce0f0dae23f>`;
+	const :ref:`RgpotEngineCallbacks<doxid-struct_rgpot_engine_callbacks>`* :target:`callbacks<doxid-engine__c__abi_8h_1a4a8b7dc3b2bdf4f95ee0a7c5fd5a8159>`;
+	const void* :target:`msg<doxid-engine__c__abi_8h_1a15f28edffbf203b90900ab8ce99c7682>`;
+	const void size_t :target:`msg_len<doxid-engine__c__abi_8h_1a8042961cc4723aeee7048ae5c67c63c5>`;
+	:ref:`RgpotEngineNeighborOptions<doxid-struct_rgpot_engine_neighbor_options>`* :target:`opts<doxid-engine__c__abi_8h_1a5ec0602c82ab2dc0b1c22c1cb0d8b35f>`;
+	:ref:`RgpotEngineNeighborOptions<doxid-struct_rgpot_engine_neighbor_options>` long :target:`capacity<doxid-engine__c__abi_8h_1ae9fcdfb7864ea5e1142244370cad273d>`;
+	char* :target:`errbuf<doxid-metatomic__c__abi_8h_1a844ffb41af9cf83add741994874afb59>`;
+	char size_t :target:`errlen<doxid-metatomic__c__abi_8h_1a80768050917daae31ae1a45b422508fc>`;
+	long :target:`nAtoms<doxid-metatomic__c__abi_8h_1a20b20f2726e47e948b24c1565ce5aa14>`;
+	long const double* :target:`positions<doxid-metatomic__c__abi_8h_1a8436501526a309242e3fe7546e718f42>`;
+	long const double const int* :target:`atomicNrs<doxid-metatomic__c__abi_8h_1ade02cb4b724090387725b1cda6d08656>`;
+	long const double const int double* :target:`forces<doxid-metatomic__c__abi_8h_1a80f2f54fb4a6b7d518f8e4eba4f2a001>`;
+	long const double const int double double* :target:`energy<doxid-metatomic__c__abi_8h_1a1b6a00e3dc8a6c1560f95c3e4c529884>`;
+	long const double const int double double double* :target:`variance<doxid-metatomic__c__abi_8h_1ac7007adf191d5924b65f55f8d8d67006>`;
+	long const double const int double double double const double* :target:`box<doxid-metatomic__c__abi_8h_1a457eec3aafb3887047af8a00ed2c8593>`;
+	static const char* :target:`STUB_VERSION<doxid-mopac__c__abi__stub_8c_1a8a786d4b9e35a342db493b2427841545>` = "mopacc-stub/1.0.0";
+	static const char* :target:`STUB_VERSION<doxid-nwchem__c__abi__stub_8c_1a8a786d4b9e35a342db493b2427841545>` = "nwchemc-stub/1.0.0";
+	char* :target:`errbuf<doxid-xtb__c__abi_8h_1a844ffb41af9cf83add741994874afb59>`;
+	char size_t :target:`errlen<doxid-xtb__c__abi_8h_1a80768050917daae31ae1a45b422508fc>`;
+	long :target:`nAtoms<doxid-xtb__c__abi_8h_1a20b20f2726e47e948b24c1565ce5aa14>`;
+	long const double* :target:`positions<doxid-xtb__c__abi_8h_1a8436501526a309242e3fe7546e718f42>`;
+	long const double const int* :target:`atomicNrs<doxid-xtb__c__abi_8h_1ade02cb4b724090387725b1cda6d08656>`;
+	long const double const int double* :target:`forces<doxid-xtb__c__abi_8h_1a80f2f54fb4a6b7d518f8e4eba4f2a001>`;
+	long const double const int double double* :target:`energy<doxid-xtb__c__abi_8h_1a1b6a00e3dc8a6c1560f95c3e4c529884>`;
+	long const double const int double double double* :target:`variance<doxid-xtb__c__abi_8h_1ac7007adf191d5924b65f55f8d8d67006>`;
+	long const double const int double double double const double* :target:`box<doxid-xtb__c__abi_8h_1a457eec3aafb3887047af8a00ed2c8593>`;
+
+	// global functions
+
+	const :ref:`rgpot_mpi_api_t<doxid-structrgpot__mpi__api__t>`* :target:`rgpot_mpi_api_v1<doxid-calculator__mpi__abi_8h_1af36dda0f53b647c58d50d7948cd13058>`(void);
+	:ref:`__attribute__<doxid-_calculator_group_mpi_8cc_1a1ebccaf814e165a7657d76b3931cbc7b>`((visibility("default"))) const;
+	int :ref:`cpmdc_set_params<doxid-cpmd__c__abi_8h_1a22da50d15419dadce4925c88100a1c23>`(const void* params_capnp, size_t params_capnp_size_bytes);
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` :ref:`cpmdc_energy_gradient<doxid-cpmd__c__abi_8h_1a525b75c1e47dd8595be42d2175f9f64f>`(int n_atoms, const double* positions_ang, const int* atomic_numbers, const void* params_capnp, size_t params_capnp_size_bytes, double* grad_h_bohr);
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` :ref:`cpmdc_energy<doxid-cpmd__c__abi_8h_1a6e17756faffc4d181352a5953991f584>`(int n_atoms, const double* positions_ang, const int* atomic_numbers, const void* params_capnp, size_t params_capnp_size_bytes);
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` :ref:`cpmdc_energy_forces<doxid-cpmd__c__abi_8h_1ad653481360bf399295aed47e14cef118>`(int n_atoms, const double* positions_ang, const int* atomic_numbers, const void* params_capnp, size_t params_capnp_size_bytes, double* forces_h_bohr);
+	:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* :ref:`cpmdc_session_create<doxid-cpmd__c__abi_8h_1a08b6b5b994b9754e6c853d3dd46c7745>`(const void* params_capnp, size_t params_capnp_size_bytes);
+	int :ref:`cpmdc_session_set_params<doxid-cpmd__c__abi_8h_1a0ffb70752daab4a244e5ffd58eaa6db5>`(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, const void* params_capnp, size_t params_capnp_size_bytes);
+	void :ref:`cpmdc_session_destroy<doxid-cpmd__c__abi_8h_1a6d07b0b1700b5352f1ce33f396a9f578>`(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session);
+	int :ref:`cpmdc_session_select_orbitals<doxid-cpmd__c__abi_8h_1accf0bce90122cb45d3c3c0b6c9c4e801>`(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, long long key);
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` :target:`cpmdc_session_energy_gradient<doxid-cpmd__c__abi_8h_1a6d79318bc9f2eae253d4906376123570>`(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, int n_atoms, const double* positions_ang, const int* atomic_numbers, double* grad_h_bohr);
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` :target:`cpmdc_session_energy<doxid-cpmd__c__abi_8h_1a3c36a0c86b25223e47eb139ec2d89a33>`(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, int n_atoms, const double* positions_ang, const int* atomic_numbers);
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` :target:`cpmdc_session_energy_forces<doxid-cpmd__c__abi_8h_1ab94170b806559374915fb2510fd46d6b>`(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, int n_atoms, const double* positions_ang, const int* atomic_numbers, double* forces_h_bohr);
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` :ref:`cpmdc_session_calculate_forces<doxid-cpmd__c__abi_8h_1a9f5e4a955e689dcf3e06b52e68b6adb1>`(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, const void* force_input_capnp, size_t force_input_capnp_size_bytes, double* forces_h_bohr, size_t forces_len);
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` :ref:`cpmdc_session_calculate_result<doxid-cpmd__c__abi_8h_1ac63ef923626641269d88b5319f5eed8a>`(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, const void* force_input_capnp, size_t force_input_capnp_size_bytes, void* potential_result_capnp, size_t potential_result_capnp_capacity_bytes, size_t* potential_result_capnp_size_bytes);
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` :ref:`cpmdc_calculate_result<doxid-cpmd__c__abi_8h_1a9b206e2d2173eafb39c00977101da25b>`(const void* params_capnp, size_t params_capnp_size_bytes, const void* force_input_capnp, size_t force_input_capnp_size_bytes, void* potential_result_capnp, size_t potential_result_capnp_capacity_bytes, size_t* potential_result_capnp_size_bytes);
+	size_t :ref:`cpmdc_potential_result_size_for_force_input<doxid-cpmd__c__abi_8h_1a50c58b775c95334c2842f3d07c247408>`(const void* force_input_capnp, size_t force_input_capnp_size_bytes);
+	const char* :ref:`cpmdc_version<doxid-cpmd__c__abi_8h_1a4d5a0eade3deceabe9f7e48e7a45d430>`(void);
+	int :ref:`cpmdc_available<doxid-cpmd__c__abi_8h_1a25f2bc651370d207f2049574e7073e0d>`(void);
+	void :ref:`cpmdc_finalize<doxid-cpmd__c__abi_8h_1afae0c7a27c94036223f7a0cf60488f56>`(void);
+	size_t :target:`cpmdc_feature_count<doxid-cpmd__c__abi_8h_1a4cf7e2f669806606c1d1293533b3d38e>`(void);
+	const :ref:`CPMDCFeatureEntry<doxid-struct_c_p_m_d_c_feature_entry>`* :target:`cpmdc_feature_table<doxid-cpmd__c__abi_8h_1ae40eb0e96927dc5f3feacc20c3869315>`(void);
+	const :ref:`CPMDCFeatureEntry<doxid-struct_c_p_m_d_c_feature_entry>`* :target:`cpmdc_feature_find<doxid-cpmd__c__abi_8h_1a4d2414cdfa87d867cf1ab1e708dfb4ca>`(const char* feature_id);
+	static :ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` :target:`stub_fail<doxid-cpmd__c__abi__stub_8c_1ad84ca2b805996eae671ada2dc718ae0e>`(void);
+	int :ref:`cpmdc_set_params<doxid-cpmd__c__abi__stub_8c_1a22da50d15419dadce4925c88100a1c23>`(const void* params_capnp, size_t params_capnp_size_bytes);
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` :ref:`cpmdc_energy_gradient<doxid-cpmd__c__abi__stub_8c_1a525b75c1e47dd8595be42d2175f9f64f>`(int n_atoms, const double* positions_ang, const int* atomic_numbers, const void* params_capnp, size_t params_capnp_size_bytes, double* grad_h_bohr);
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` :ref:`cpmdc_energy<doxid-cpmd__c__abi__stub_8c_1a6e17756faffc4d181352a5953991f584>`(int n_atoms, const double* positions_ang, const int* atomic_numbers, const void* params_capnp, size_t params_capnp_size_bytes);
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` :ref:`cpmdc_energy_forces<doxid-cpmd__c__abi__stub_8c_1ad653481360bf399295aed47e14cef118>`(int n_atoms, const double* positions_ang, const int* atomic_numbers, const void* params_capnp, size_t params_capnp_size_bytes, double* forces_h_bohr);
+	const char* :ref:`cpmdc_version<doxid-cpmd__c__abi__stub_8c_1a4d5a0eade3deceabe9f7e48e7a45d430>`(void);
+	int :ref:`cpmdc_available<doxid-cpmd__c__abi__stub_8c_1a25f2bc651370d207f2049574e7073e0d>`(void);
+	void :ref:`cpmdc_finalize<doxid-cpmd__c__abi__stub_8c_1afae0c7a27c94036223f7a0cf60488f56>`(void);
+	:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* :ref:`cpmdc_session_create<doxid-cpmd__c__abi__stub_8c_1a08b6b5b994b9754e6c853d3dd46c7745>`(const void* params_capnp, size_t params_capnp_size_bytes);
+	int :ref:`cpmdc_session_set_params<doxid-cpmd__c__abi__stub_8c_1a0ffb70752daab4a244e5ffd58eaa6db5>`(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, const void* params_capnp, size_t params_capnp_size_bytes);
+	void :ref:`cpmdc_session_destroy<doxid-cpmd__c__abi__stub_8c_1a6d07b0b1700b5352f1ce33f396a9f578>`(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session);
+	int :ref:`cpmdc_session_select_orbitals<doxid-cpmd__c__abi__stub_8c_1accf0bce90122cb45d3c3c0b6c9c4e801>`(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, long long key);
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` :target:`cpmdc_session_energy<doxid-cpmd__c__abi__stub_8c_1a3c36a0c86b25223e47eb139ec2d89a33>`(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, int n_atoms, const double* positions_ang, const int* atomic_numbers);
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` :target:`cpmdc_session_energy_gradient<doxid-cpmd__c__abi__stub_8c_1a6d79318bc9f2eae253d4906376123570>`(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, int n_atoms, const double* positions_ang, const int* atomic_numbers, double* grad_h_bohr);
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` :target:`cpmdc_session_energy_forces<doxid-cpmd__c__abi__stub_8c_1ab94170b806559374915fb2510fd46d6b>`(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, int n_atoms, const double* positions_ang, const int* atomic_numbers, double* forces_h_bohr);
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` :ref:`cpmdc_session_calculate_forces<doxid-cpmd__c__abi__stub_8c_1a9f5e4a955e689dcf3e06b52e68b6adb1>`(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, const void* force_input_capnp, size_t force_input_capnp_size_bytes, double* forces_h_bohr, size_t forces_len);
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` :ref:`cpmdc_session_calculate_result<doxid-cpmd__c__abi__stub_8c_1ac63ef923626641269d88b5319f5eed8a>`(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, const void* force_input_capnp, size_t force_input_capnp_size_bytes, void* potential_result_capnp, size_t potential_result_capnp_capacity_bytes, size_t* potential_result_capnp_size_bytes);
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` :ref:`cpmdc_calculate_result<doxid-cpmd__c__abi__stub_8c_1a9b206e2d2173eafb39c00977101da25b>`(const void* params_capnp, size_t params_capnp_size_bytes, const void* force_input_capnp, size_t force_input_capnp_size_bytes, void* potential_result_capnp, size_t potential_result_capnp_capacity_bytes, size_t* potential_result_capnp_size_bytes);
+	size_t :ref:`cpmdc_potential_result_size_for_force_input<doxid-cpmd__c__abi__stub_8c_1a50c58b775c95334c2842f3d07c247408>`(const void* force_input_capnp, size_t force_input_capnp_size_bytes);
+	size_t :target:`cpmdc_feature_count<doxid-cpmd__c__abi__stub_8c_1a4cf7e2f669806606c1d1293533b3d38e>`(void);
+	const :ref:`CPMDCFeatureEntry<doxid-struct_c_p_m_d_c_feature_entry>`* :target:`cpmdc_feature_table<doxid-cpmd__c__abi__stub_8c_1ae40eb0e96927dc5f3feacc20c3869315>`(void);
+	const :ref:`CPMDCFeatureEntry<doxid-struct_c_p_m_d_c_feature_entry>`* :target:`cpmdc_feature_find<doxid-cpmd__c__abi__stub_8c_1a4d2414cdfa87d867cf1ab1e708dfb4ca>`(const char* feature_id);
+	:ref:`__attribute__<doxid-engine__c__abi_8h_1a163bd5348c498a95bcc47164f10b4ae6>`((visibility("default"))) const;
+	program :ref:`test_cuh2<doxid-test__cuh2_8f90_1a28fab5a3a8a56075a6254660b9e5903c>`();
+	subroutine :ref:`cu_slab_with_h2<doxid-test__cuh2_8f90_1a1502d8d4c3943fc4764b7c301f6d6914>`(integer, intent(in) cells, real(wp), intent(in) a, real(wp), intent(in) gap, real(wp), intent(in) height, real(wp), intent(in) bond, real(wp), dimension(:, :), intent(out), allocatable pos, integer(ip), dimension(:), intent(out), allocatable z, real(wp), dimension(3, 3), intent(out) box);
+	program :ref:`test_eam_al<doxid-test__eam__al_8f90_1a60b89bc74578824e0c6d3668238fc347>`();
+	subroutine :ref:`fcc_lattice<doxid-test__eam__al_8f90_1a989acedbdceb8dad00b8fd9ae8ef26ab>`(integer, intent(in) cells, real(wp), intent(in) a, real(wp), dimension(:, :), intent(out), allocatable pos, real(wp), dimension(3, 3), intent(out) box);
+	program :ref:`test_edip<doxid-test__edip_8f90_1aa5fd34e06fc7306cb75bb98c510a0c4a>`();
+	subroutine :ref:`diamond_lattice<doxid-test__edip_8f90_1a885dce18ca0d738c00d100a13babf14a>`(integer, intent(in) cells, real(wp), intent(in) a, real(wp), dimension(:, :), intent(out), allocatable pos, real(wp), dimension(3, 3), intent(out) box);
+	program :ref:`test_fehe<doxid-test__fehe_8f90_1a2b385c641400e7a081f0d681b7bcf061>`();
+	subroutine :ref:`bcc_lattice<doxid-test__fehe_8f90_1a29a647b6bf0b7a5b15c70a59969b6f22>`(integer, intent(in) cells, real(wp), intent(in) a, real(wp), dimension(:, :), intent(out), allocatable pos, real(wp), dimension(3, 3), intent(out) box);
+	program :ref:`test_lenosky<doxid-test__lenosky_8f90_1a388b2cd05b01120677871cf493a3daf3>`();
+	subroutine :ref:`diamond_lattice<doxid-test__lenosky_8f90_1a7fd420ce3c12e57a8cc0f1808ebba426>`(integer, intent(in) cells, real(wp), intent(in) a, real(wp), dimension(:, :), intent(out), allocatable pos, real(wp), dimension(3, 3), intent(out) box);
+	program :ref:`test_sw_gather<doxid-test__sw__gather_8f90_1a53b0070bc4a26e93afd55a69b39dce97>`();
+	subroutine :ref:`diamond_lattice<doxid-test__sw__gather_8f90_1a2709841b63e7b2d230f805d4fd70b1d1>`(integer, intent(in) cells, real(wp), intent(in) a, real(wp), dimension(:, :), intent(out), allocatable pos, real(wp), dimension(3, 3), intent(out) box);
+	program :ref:`test_tersoff<doxid-test__tersoff_8f90_1a38705175b97a953531215844d2b83845>`();
+	subroutine :ref:`diamond_lattice<doxid-test__tersoff_8f90_1ac8fb63cde1dbd4f0bad5381f020b8f23>`(integer, intent(in) cells, real(wp), intent(in) a, real(wp), dimension(:, :), intent(out), allocatable pos, real(wp), dimension(3, 3), intent(out) box);
+	program :ref:`test_water_h<doxid-test__water__h_8f90_1a9144dc60253ade13f3a55258a051a655>`();
+	subroutine :ref:`water_plus_h<doxid-test__water__h_8f90_1a5bead4f6e72ad696d3853ad273cc8bbc>`(real(wp), dimension(3, natoms), intent(out) pos, integer(ip), dimension(natoms), intent(out) atomic_numbers, real(wp), dimension(3, 3), intent(out) cellv);
+	:ref:`__attribute__<doxid-metatomic__c__abi_8h_1ab1c3edb5fb26c2406f212d203a3f76c0>`((visibility("default")));
+	static const char* :target:`nz<doxid-_metatomic_engine_abi_8cc_1a6560fd88de4ee3cb0ad11596138b42c7>`(const char* s);
+	static void :target:`set_err<doxid-_metatomic_engine_abi_8cc_1a3cbaa0d62282e2faf4f8f8267c065187>`(char* errbuf, size_t errlen, const char* msg);
+	int :target:`rgpot_mta_abi_version<doxid-_metatomic_engine_abi_8cc_1a70d8fad1263be239b81ec569f1f9fcc5>`(void);
+	int :target:`rgpot_mta_available<doxid-_metatomic_engine_abi_8cc_1ada2d2586cf0affa06065aa0e2908ea32>`(void);
+	:ref:`RgpotMtaPot<doxid-struct_rgpot_mta_pot>`* :target:`rgpot_mta_create<doxid-_metatomic_engine_abi_8cc_1ac2558a08d907c0164621c0c0c915ac14>`(const :ref:`RgpotMtaConfig<doxid-struct_rgpot_mta_config>`* cfg, char* errbuf, size_t errlen);
+	void :target:`rgpot_mta_destroy<doxid-_metatomic_engine_abi_8cc_1ac909ef1b3fb4639a073851edd1676e17>`(:ref:`RgpotMtaPot<doxid-struct_rgpot_mta_pot>`* pot);
+	int :target:`rgpot_mta_force<doxid-_metatomic_engine_abi_8cc_1a169ba9edd8ae10118ba8dc2fcb307f8b>`(:ref:`RgpotMtaPot<doxid-struct_rgpot_mta_pot>`* pot, long nAtoms, const double* positions, const int* atomicNrs, double* forces, double* energy, double* variance, const double* box);
+	int :target:`mopacc_set_params<doxid-mopac__c__abi_8h_1a4594e7113f146ab8506db2783cf94b87>`(const void* params, size_t params_size_bytes);
+	:ref:`MopacCResult<doxid-struct_mopac_c_result>` :target:`mopacc_energy_gradient<doxid-mopac__c__abi_8h_1a4d1e63259ba85ead8dbddb2dafb3fb2b>`(int n_atoms, const double* positions_ang, const int* atomic_numbers, const void* params, size_t params_size_bytes, double* grad_h_bohr);
+	int :target:`mopacc_c_abi_version<doxid-mopac__c__abi_8h_1acda345195680e24dab6f109ec52e30a2>`(void);
+	int :target:`mopacc_available<doxid-mopac__c__abi_8h_1a6b6e03c5e37f7e003d1ade278d63f4d7>`(void);
+	const char* :target:`mopacc_version<doxid-mopac__c__abi_8h_1ac21931142c5609901954e7b0004feac9>`(void);
+	int :target:`mopacc_set_params<doxid-mopac__c__abi__stub_8c_1a4594e7113f146ab8506db2783cf94b87>`(const void* params, size_t params_size_bytes);
+	:ref:`MopacCResult<doxid-struct_mopac_c_result>` :target:`mopacc_energy_gradient<doxid-mopac__c__abi__stub_8c_1a4d1e63259ba85ead8dbddb2dafb3fb2b>`(int n_atoms, const double* positions_ang, const int* atomic_numbers, const void* params, size_t params_size_bytes, double* grad_h_bohr);
+	int :target:`mopacc_c_abi_version<doxid-mopac__c__abi__stub_8c_1acda345195680e24dab6f109ec52e30a2>`(void);
+	int :target:`mopacc_available<doxid-mopac__c__abi__stub_8c_1a6b6e03c5e37f7e003d1ade278d63f4d7>`(void);
+	const char* :target:`mopacc_version<doxid-mopac__c__abi__stub_8c_1ac21931142c5609901954e7b0004feac9>`(void);
+	int :ref:`nwchemc_set_params<doxid-nwchem__c__abi_8h_1a2b19e40d3fa84cd9c0c26d4e61ee1aec>`(const void* params_capnp, size_t params_capnp_size_bytes);
+	:ref:`NWChemCResult<doxid-struct_n_w_chem_c_result>` :ref:`nwchemc_energy_gradient<doxid-nwchem__c__abi_8h_1a9452e5aaf6c8e097d7797f3697fcc00d>`(int n_atoms, const double* positions_ang, const int* atomic_numbers, const void* params_capnp, size_t params_capnp_size_bytes, double* grad_h_bohr);
+	const char* :ref:`nwchemc_version<doxid-nwchem__c__abi_8h_1a90abe502c32b33e3bdd7f4415c7a3c6e>`(void);
+	int :ref:`nwchemc_available<doxid-nwchem__c__abi_8h_1a85faef1e24ae6c734d0d43e7d498ef53>`(void);
+	int :ref:`nwchemc_set_params<doxid-nwchem__c__abi__stub_8c_1a2b19e40d3fa84cd9c0c26d4e61ee1aec>`(const void* params_capnp, size_t params_capnp_size_bytes);
+	:ref:`NWChemCResult<doxid-struct_n_w_chem_c_result>` :ref:`nwchemc_energy_gradient<doxid-nwchem__c__abi__stub_8c_1a9452e5aaf6c8e097d7797f3697fcc00d>`(int n_atoms, const double* positions_ang, const int* atomic_numbers, const void* params_capnp, size_t params_capnp_size_bytes, double* grad_h_bohr);
+	const char* :ref:`nwchemc_version<doxid-nwchem__c__abi__stub_8c_1a90abe502c32b33e3bdd7f4415c7a3c6e>`(void);
+	int :ref:`nwchemc_available<doxid-nwchem__c__abi__stub_8c_1a85faef1e24ae6c734d0d43e7d498ef53>`(void);
+	:ref:`PotClient<doxid-struct_pot_client>`* :ref:`pot_client_init<doxid-pot__bridge_8cc_1ad254a3ebf2ca0137de55bd82ea1abb42>`(const char* host, int32_t port);
+	void :ref:`pot_client_free<doxid-pot__bridge_8cc_1a605cb8b056e3d895be066472fe1c116e>`(:ref:`PotClient<doxid-struct_pot_client>`* client);
+	int32_t :ref:`pot_calculate<doxid-pot__bridge_8cc_1ab471aef52e0227fbb98588e8366ad646>`(:ref:`PotClient<doxid-struct_pot_client>`* client, int32_t natoms, const double* pos, const int32_t* atmnrs, const double* box, double* out_energy, double* out_forces);
+	const char* :ref:`pot_get_last_error<doxid-pot__bridge_8cc_1a669a1a1ce89314ebbfec4c91438bd782>`(:ref:`PotClient<doxid-struct_pot_client>`* client);
+	:ref:`PotClient<doxid-struct_pot_client>`* :ref:`pot_client_init<doxid-pot__bridge_8h_1ad254a3ebf2ca0137de55bd82ea1abb42>`(const char* host, int32_t port);
+	void :ref:`pot_client_free<doxid-pot__bridge_8h_1a605cb8b056e3d895be066472fe1c116e>`(:ref:`PotClient<doxid-struct_pot_client>`* client);
+	int32_t :ref:`pot_calculate<doxid-pot__bridge_8h_1ab471aef52e0227fbb98588e8366ad646>`(:ref:`PotClient<doxid-struct_pot_client>`* client, int32_t natoms, const double* pos, const int32_t* atmnrs, const double* box, double* out_energy, double* out_forces);
+	const char* :ref:`pot_get_last_error<doxid-pot__bridge_8h_1a669a1a1ce89314ebbfec4c91438bd782>`(:ref:`PotClient<doxid-struct_pot_client>`* client);
+	int :ref:`runServer<doxid-server_8cpp_1a46b7d52e9feae7b71cb54690fd608c99>`(int argc, char* argv[]);
+	int :target:`main<doxid-server_8cpp_1a3c04138a5bfe5d72780bb7e82a18e627>`(int argc, char** argv);
+	static void :target:`set_err<doxid-_uma_engine_abi_8cc_1a3cbaa0d62282e2faf4f8f8267c065187>`(char* errbuf, size_t errlen, const char* msg);
+	int :target:`rgpot_engine_abi_version<doxid-_uma_engine_abi_8cc_1a98cc4c5e859160b4cc816ee692cef651>`(void);
+	int :target:`rgpot_engine_available<doxid-_uma_engine_abi_8cc_1a6e1e42d077dbc8cbbd1b8299b7f6c04a>`(void);
+	:ref:`RgpotEnginePot<doxid-struct_rgpot_engine_pot>`* :target:`rgpot_engine_create<doxid-_uma_engine_abi_8cc_1a475b0c50ffdd45bc97810a737d20e1dd>`(const void* config, size_t config_len, char* errbuf, size_t errlen);
+	void :target:`rgpot_engine_destroy<doxid-_uma_engine_abi_8cc_1a98d830e2ecbffd05fddda2d46bae0776>`(:ref:`RgpotEnginePot<doxid-struct_rgpot_engine_pot>`* pot);
+	int :target:`rgpot_engine_force<doxid-_uma_engine_abi_8cc_1a22ef069426966b9045a657948cbbae8b>`(:ref:`RgpotEnginePot<doxid-struct_rgpot_engine_pot>`* pot, long nAtoms, const double* positions, const int* atomicNrs, double* forces, double* energy, double* variance, const double* box, :ref:`rgpot_engine_coord_transform<doxid-engine__c__abi_8h_1ab4f545283d91eb3fa1a596ecffe36568>` transform, void* transform_user);
+	int :target:`rgpot_engine_force_batch<doxid-_uma_engine_abi_8cc_1ab7d7f0d191c887918cb019c17b5036fb>`(:ref:`RgpotEnginePot<doxid-struct_rgpot_engine_pot>`* pot, long nSystems, long nAtoms, const double* positions, const int* atomicNrs, double* forces, double* energies, double* variances, const double* boxes, :ref:`rgpot_engine_coord_transform<doxid-engine__c__abi_8h_1ab4f545283d91eb3fa1a596ecffe36568>` transform, void* transform_user);
+	:ref:`__attribute__<doxid-xtb__c__abi_8h_1aed6dec1342c11226fbf6d9f0d23fc168>`((visibility("default")));
+	static rgpot::GFNMethod :target:`method_from_c<doxid-_x_t_b_engine_abi_8cc_1ae58142d5e4c55f2b690a5ca116db1df5>`(int m);
+	int :target:`rgpot_xtb_abi_version<doxid-_x_t_b_engine_abi_8cc_1a9c767ca43d4c49b5f2f65165b8990469>`(void);
+	int :target:`rgpot_xtb_available<doxid-_x_t_b_engine_abi_8cc_1a29c15cff90f198c7a405949ddcfde4db>`(void);
+	:ref:`RgpotXtbPot<doxid-struct_rgpot_xtb_pot>`* :target:`rgpot_xtb_create<doxid-_x_t_b_engine_abi_8cc_1ae236995756b357bc95dde5512632c1ff>`(const :ref:`RgpotXtbConfig<doxid-struct_rgpot_xtb_config>`* cfg, char* errbuf, size_t errlen);
+	void :target:`rgpot_xtb_destroy<doxid-_x_t_b_engine_abi_8cc_1ada1988d2a4fb508f956e17b49d5c597f>`(:ref:`RgpotXtbPot<doxid-struct_rgpot_xtb_pot>`* pot);
+	int :target:`rgpot_xtb_force<doxid-_x_t_b_engine_abi_8cc_1af8e626b83b9f7ec1dadfebf53a920d23>`(:ref:`RgpotXtbPot<doxid-struct_rgpot_xtb_pot>`* pot, long nAtoms, const double* positions, const int* atomicNrs, double* forces, double* energy, double* variance, const double* box);
+
+	// macros
+
+	#define :target:`CATCH_AND_REPORT<doxid-pot__bridge_8cc_1a933409e97453f39bfae6d29f0518b341>`(client, default_ret)
+	#define :target:`EINDIR_ABI_STAMP_T_DEFINED<doxid-eindir__abi_8hpp_1a8e303a53a9afcdaf08f1f32960b3bdab>`
+	#define :target:`EINDIR_OBJECTIVE_T_DEFINED<doxid-eindir__abi_8hpp_1a55525eed573290331dddbee46c32b516>`
+	#define :target:`MOPACC_MODEL_AM1<doxid-mopac__c__abi_8h_1a344bad1bb031e242114c60e4d6a8db19>`
+	#define :target:`MOPACC_MODEL_PM6<doxid-mopac__c__abi_8h_1a8ec5030ea1bd8a56f22c0417b2adcff9>`
+	#define :target:`MOPACC_MODEL_PM6_D3H4<doxid-mopac__c__abi_8h_1a68c65be559f6a51ac3febccfa30e38b6>`
+	#define :target:`MOPACC_MODEL_PM6_ORG<doxid-mopac__c__abi_8h_1abf5e4204bdc49a88ff0297ee9f556493>`
+	#define :target:`MOPACC_MODEL_PM7<doxid-mopac__c__abi_8h_1a09489eaabe28f8c637bc606a2360acf2>`
+	#define :target:`MOPACC_MODEL_RM1<doxid-mopac__c__abi_8h_1ae03a231e9d48a338927aed6b492d0b22>`
+	#define :ref:`POT_BRIDGE_API<doxid-pot__bridge_8h_1a30ca0aa10367d7a1679284a7ed9969e4>`
+	#define :target:`RGPOT_CPMDC_API<doxid-cpmd__c__abi_8h_1a744600c686fd30c24b0e0882c773088a>`
+	#define :target:`RGPOT_EINDIR_ABI_HPP<doxid-eindir__abi_8hpp_1a9dc0ea36adfc2c8faac4a152e4e901d4>`
+	#define :target:`RGPOT_ENGINE_ABI_VERSION<doxid-engine__c__abi_8h_1a11ea1c5296399dbe5d95e7634e11c958>`
+	#define :target:`RGPOT_ENGINE_API<doxid-engine__c__abi_8h_1a6b6448a4c3433c0cba3ab85983f1bf9d>`
+	#define :target:`RGPOT_ENGINE_BUILD<doxid-_uma_engine_abi_8cc_1a4fc2daae5ded127c486fdba63ae78d01>`
+	#define :ref:`RGPOT_ENGINE_GPR_GATE_MAGIC<doxid-engine__c__abi_8h_1a3b2742f085d2fcaeedae33b380a6dc73>`
+	#define :target:`RGPOT_ENGINE_GPR_GATE_VERSION<doxid-engine__c__abi_8h_1a7e55bdef6b0891b7e205c94dfa764dcf>`
+	#define :target:`RGPOT_FORTRAN_POT_CLASS<doxid-_fortran_pots_8hpp_1a158452799fad368ca2afc583b2406ca7>`(ClassName, PotTypeValue)
+	#define :target:`RGPOT_FORTRAN_POT_IMPL<doxid-_fortran_pots_8cc_1ae0c8728579e5d29f83c2c9a20b525944>`(ClassName, Entry, Label)
+	#define :target:`RGPOT_FORTRAN_SPECIES_POT_IMPL<doxid-_fortran_pots_8cc_1aeeec8475d493e2cb38640dc234e04688>`(ClassName, Entry, Label)
+	#define :target:`RGPOT_MOPACC_API<doxid-mopac__c__abi_8h_1a64787d950a749b59df05c66ee3445efa>`
+	#define :target:`RGPOT_MOPACC_C_ABI_VERSION<doxid-mopac__c__abi_8h_1a25581dda7fbbd3555252994611294acc>`
+	#define :target:`RGPOT_MPI_ABI_VERSION<doxid-calculator__mpi__abi_8h_1a9c2c6e3bc670079dcc75ffb894599ba4>`
+	#define :target:`RGPOT_MPI_API_SYMBOL<doxid-calculator__mpi__abi_8h_1a3d663010f9c2991cd26fefcf95fd6e0c>`
+	#define :target:`RGPOT_MPI_EXPORT<doxid-_calculator_group_mpi_8cc_1a00185b4b5a3114f71bb0a295a02ab14b>`
+	#define :target:`RGPOT_MPI_LIBRARY_NAME<doxid-calculator__mpi__abi_8h_1a5c230b59eda8d721efcbdc51b475130b>`
+	#define :target:`RGPOT_MTA_ABI_VERSION<doxid-metatomic__c__abi_8h_1a2108b4728d818bb75e88ace00bcd11d3>`
+	#define :target:`RGPOT_MTA_API<doxid-metatomic__c__abi_8h_1a409c918f350af84ff87227c561b27aa3>`
+	#define :target:`RGPOT_MTA_ENGINE_BUILD<doxid-_metatomic_engine_abi_8cc_1a8eaafdf8bea9f6c384cda06d3e8eea42>`
+	#define :target:`RGPOT_NWCHEMC_API<doxid-nwchem__c__abi_8h_1a6ad5679b2111999202bb48844af14a93>`
+	#define :target:`RGPOT_PLUGIN_API_VERSION<doxid-plugin_8h_1a48d5453009a11f3438b43bf0a6e458ae>`
+	#define :target:`RGPOT_PLUGIN_EXPORT<doxid-plugin_8h_1a13213db8b02569a359c573df47689cb8>`
+	#define :ref:`RGPOT_ROCKSDB_UNIQUE_PTR_OPEN<doxid-_potential_cache_8hpp_1a4d2e3dd07b69975ea6e7a022076e0a4b>`
+	#define :target:`RGPOT_XTB_ABI_VERSION<doxid-xtb__c__abi_8h_1aa3b73c6a3161c5d0da0ec0b357f13b8f>`
+	#define :target:`RGPOT_XTB_API<doxid-xtb__c__abi_8h_1a1c2e4e9e5c694894e8e5e08ae2c99479>`
+	#define :target:`XCK_HD<doxid-evaluator_8hpp_1a188c81a8a602db0d56a4447043fab829>`
+
+.. _details-global:
+
+Detailed Documentation
+~~~~~~~~~~~~~~~~~~~~~~
+
+
+
+Typedefs
+--------
+
+.. index:: pair: typedef; CPMDCResult
+.. _doxid-cpmd__c__abi_8h_1a624f3d7d040e783aef1536f49e2a43ca:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	typedef struct CPMDCResult CPMDCResult
+
+Result returned by energy / gradient / forces entry points.
+
+.. index:: pair: typedef; CPMDCSession
+.. _doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	typedef struct :ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>` CPMDCSession
+
+Opaque handle for repeated evaluations with one Cap'n Proto parameter set.
+
+.. index:: pair: typedef; rgpot_engine_coord_transform
+.. _doxid-engine__c__abi_8h_1ab4f545283d91eb3fa1a596ecffe36568:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	typedef int (*rgpot_engine_coord_transform)(
+		void *user,
+		long nAtoms,
+		double *positions,
+		double *box
+		)
+
+Optional host-side transform applied by the engine to its scratch copy of (positions, box) before evaluation. positions holds 3\*nAtoms doubles, box 9 doubles (row-major). Return 0 on success; nonzero aborts the force call with that code.
+
+.. index:: pair: typedef; RgpotMtaConfig
+.. _doxid-metatomic__c__abi_8h_1a5f3ddc99188390e16bcefecd044cd132:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	typedef struct RgpotMtaConfig RgpotMtaConfig
+
+Flat config (subset of MetatomicConfig). NULL strings => empty/default.
+
+.. index:: pair: typedef; NWChemCResult
+.. _doxid-nwchem__c__abi_8h_1a7ebd0cbe28327ac32f7726770f826961:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	typedef struct NWChemCResult NWChemCResult
+
+Result of energy+gradient (atomic units).
+
+.. index:: pair: typedef; PotClient
+.. _doxid-pot__bridge_8h_1ad15494aa275bd98047b204d29533f6ba:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	typedef struct PotClient PotClient
+
+Opaque handle to the client context.
+
+Global Functions
+----------------
+
+.. index:: pair: function; __attribute__
+.. _doxid-_calculator_group_mpi_8cc_1a1ebccaf814e165a7657d76b3931cbc7b:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	__attribute__((visibility("default"))) const
+
+Create a potential from a Cap'n Proto flat-array message whose root struct is the engine's params arm in Potentials.capnp (UmaParams for the UMA engine). config points at config_len bytes (word-aligned capnp framing as produced by capnp::messageToFlatArray). Returns NULL on failure with a message in errbuf.
+
+Energy + forces. transform (with transform_user) may be NULL; variance may be NULL. Returns 0 on success.
+
+Strided-uniform batched evaluation: nSystems systems sharing one composition (atomicNrs, nAtoms). positions and forces hold 3\*nAtoms\*nSystems doubles with system stride 3\*nAtoms, energies nSystems doubles, variances likewise (may be NULL), boxes 9\*nSystems doubles with system stride 9. The transform is applied per system to the engine's scratch copy. For learning engines this call is also an incorporation boundary. A grouped variant (batches of uniform groups) is a separate symbol, never a flag here.
+
+Monotone model-state counter for engines with internal mutable state. Increments on every refit / hyperparameter change / observation incorporation; host caches keyed on model output are valid only while the value is unchanged. Static engines omit the symbol (equivalent to a counter frozen at 0).
+
+Register host callbacks. The struct is copied; ctx must outlive the potential or a subsequent call replacing it. Learning engines require an oracle before the first evaluation and fail create-time validation without one.
+
+Runtime hint/tunable message: a Cap'n Proto flat-array whose root is the engine's hint arm on the shared Potentials.capnp wire (never a string-keyed channel). Also the host-initiated incorporation boundary for learning engines. The engine validates the resulting configuration as a whole before it takes effect; on failure the previous configuration stays active and errbuf holds the reason.
+
+Writes up to capacity declarations into opts and returns the total count (call with capacity 0 to size). Declarations may change after on_model_update; hosts re-query on that boundary.
+
+Energy + forces. Returns 0 on success. variance may be NULL.
+
+.. index:: pair: function; cpmdc_set_params
+.. _doxid-cpmd__c__abi_8h_1a22da50d15419dadce4925c88100a1c23:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	int cpmdc_set_params(const void* params_capnp, size_t params_capnp_size_bytes)
+
+Apply CPMD method parameters from a Cap'n Proto message.
+
+
+
+.. rubric:: Parameters:
+
+.. list-table::
+	:widths: 20 80
+
+	*
+		- params_capnp
+
+		- Pointer to an unpacked flat ``CPMDParams`` message.
+
+	*
+		- params_capnp_size_bytes
+
+		- Size of ``params_capnp`` in bytes.
+
+
+
+.. rubric:: Returns:
+
+0 on success, -1 on parse or configuration failure.
+
+.. index:: pair: function; cpmdc_energy_gradient
+.. _doxid-cpmd__c__abi_8h_1a525b75c1e47dd8595be42d2175f9f64f:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` cpmdc_energy_gradient(int n_atoms, const double* positions_ang, const int* atomic_numbers, const void* params_capnp, size_t params_capnp_size_bytes, double* grad_h_bohr)
+
+Compute energy and nuclear gradient for an atomic configuration.
+
+Positions are Angstrom; gradient is Hartree/Bohr (CPMD ionic forces are negated into a nuclear gradient for API symmetry with nwchemc).
+
+.. index:: pair: function; cpmdc_energy
+.. _doxid-cpmd__c__abi_8h_1a6e17756faffc4d181352a5953991f584:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` cpmdc_energy(int n_atoms, const double* positions_ang, const int* atomic_numbers, const void* params_capnp, size_t params_capnp_size_bytes)
+
+Compute total energy only (no gradient allocation).
+
+.. index:: pair: function; cpmdc_energy_forces
+.. _doxid-cpmd__c__abi_8h_1ad653481360bf399295aed47e14cef118:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` cpmdc_energy_forces(int n_atoms, const double* positions_ang, const int* atomic_numbers, const void* params_capnp, size_t params_capnp_size_bytes, double* forces_h_bohr)
+
+Compute energy and nuclear forces (negative gradient, Hartree/Bohr).
+
+.. index:: pair: function; cpmdc_session_create
+.. _doxid-cpmd__c__abi_8h_1a08b6b5b994b9754e6c853d3dd46c7745:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* cpmdc_session_create(const void* params_capnp, size_t params_capnp_size_bytes)
+
+Create a persistent evaluation session from a Cap'n Proto message.
+
+The session owns a copy of the serialized message so callers may release the input buffer after this call returns.
+
+.. index:: pair: function; cpmdc_session_set_params
+.. _doxid-cpmd__c__abi_8h_1a0ffb70752daab4a244e5ffd58eaa6db5:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	int cpmdc_session_set_params(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, const void* params_capnp, size_t params_capnp_size_bytes)
+
+Replace Cap'n Proto parameters before the session accepts topology.
+
+.. index:: pair: function; cpmdc_session_destroy
+.. _doxid-cpmd__c__abi_8h_1a6d07b0b1700b5352f1ce33f396a9f578:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	void cpmdc_session_destroy(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session)
+
+Release a persistent evaluation session.
+
+.. index:: pair: function; cpmdc_session_select_orbitals
+.. _doxid-cpmd__c__abi_8h_1accf0bce90122cb45d3c3c0b6c9c4e801:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	int cpmdc_session_select_orbitals(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, long long key)
+
+Name the calculation the next evaluations of this session belong to.
+
+The engine keeps the converged orbitals per key, so a calculator that evaluates several images or beads in turn starts each SCF from that image's or bead's own previous orbitals. Optional: an engine without the symbol keeps one stored copy.
+
+.. index:: pair: function; cpmdc_session_calculate_forces
+.. _doxid-cpmd__c__abi_8h_1a9f5e4a955e689dcf3e06b52e68b6adb1:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` cpmdc_session_calculate_forces(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, const void* force_input_capnp, size_t force_input_capnp_size_bytes, double* forces_h_bohr, size_t forces_len)
+
+Compute energy and forces for one Cap'n Proto ``ForceInput`` step.
+
+Session keeps persistent ``CPMDParams``; each call supplies geometry. Returned energy/forces use CPMD native units: Hartree and Hartree/Bohr.
+
+.. index:: pair: function; cpmdc_session_calculate_result
+.. _doxid-cpmd__c__abi_8h_1ac63ef923626641269d88b5319f5eed8a:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` cpmdc_session_calculate_result(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, const void* force_input_capnp, size_t force_input_capnp_size_bytes, void* potential_result_capnp, size_t potential_result_capnp_capacity_bytes, size_t* potential_result_capnp_size_bytes)
+
+Compute forces for one ``ForceInput`` step and write ``PotentialResult``.
+
+Direct-call socket entry point: method state in the session, geometry in ``ForceInput``, output energy/forces converted to ``ForceInput.energyUnit`` and ``energyUnit / lengthUnit``.
+
+When ``potential_result_capnp_capacity_bytes`` is too small, returns ``ok == 0``, writes the required byte count to ``potential_result_capnp_size_bytes``, and does not evaluate CPMD.
+
+.. index:: pair: function; cpmdc_calculate_result
+.. _doxid-cpmd__c__abi_8h_1a9b206e2d2173eafb39c00977101da25b:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` cpmdc_calculate_result(const void* params_capnp, size_t params_capnp_size_bytes, const void* force_input_capnp, size_t force_input_capnp_size_bytes, void* potential_result_capnp, size_t potential_result_capnp_capacity_bytes, size_t* potential_result_capnp_size_bytes)
+
+One-shot Cap'n Proto entry point (params + ForceInput -> PotentialResult).
+
+Multi-step callers should create one session and call ``:ref:`cpmdc_session_calculate_result() <doxid-cpmd__c__abi_8h_1ac63ef923626641269d88b5319f5eed8a>``` per step.
+
+.. index:: pair: function; cpmdc_potential_result_size_for_force_input
+.. _doxid-cpmd__c__abi_8h_1a50c58b775c95334c2842f3d07c247408:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	size_t cpmdc_potential_result_size_for_force_input(const void* force_input_capnp, size_t force_input_capnp_size_bytes)
+
+Byte count needed for a ``PotentialResult`` for the given ``ForceInput``.
+
+Parses geometry only; does not initialize or evaluate CPMD. Returns 0 when the message is invalid or too large for the C ABI.
+
+.. index:: pair: function; cpmdc_version
+.. _doxid-cpmd__c__abi_8h_1a4d5a0eade3deceabe9f7e48e7a45d430:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	const char* cpmdc_version(void)
+
+Compiled library version string.
+
+.. index:: pair: function; cpmdc_available
+.. _doxid-cpmd__c__abi_8h_1a25f2bc651370d207f2049574e7073e0d:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	int cpmdc_available(void)
+
+1 when the embedded OpenCPMD runtime is available.
+
+.. index:: pair: function; cpmdc_finalize
+.. _doxid-cpmd__c__abi_8h_1afae0c7a27c94036223f7a0cf60488f56:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	void cpmdc_finalize(void)
+
+Finalize an owned embedded CPMD runtime.
+
+.. index:: pair: function; cpmdc_set_params
+.. _doxid-cpmd__c__abi__stub_8c_1a22da50d15419dadce4925c88100a1c23:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	int cpmdc_set_params(const void* params_capnp, size_t params_capnp_size_bytes)
+
+Apply CPMD method parameters from a Cap'n Proto message.
+
+
+
+.. rubric:: Parameters:
+
+.. list-table::
+	:widths: 20 80
+
+	*
+		- params_capnp
+
+		- Pointer to an unpacked flat ``CPMDParams`` message.
+
+	*
+		- params_capnp_size_bytes
+
+		- Size of ``params_capnp`` in bytes.
+
+
+
+.. rubric:: Returns:
+
+0 on success, -1 on parse or configuration failure.
+
+.. index:: pair: function; cpmdc_energy_gradient
+.. _doxid-cpmd__c__abi__stub_8c_1a525b75c1e47dd8595be42d2175f9f64f:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` cpmdc_energy_gradient(int n_atoms, const double* positions_ang, const int* atomic_numbers, const void* params_capnp, size_t params_capnp_size_bytes, double* grad_h_bohr)
+
+Compute energy and nuclear gradient for an atomic configuration.
+
+Positions are Angstrom; gradient is Hartree/Bohr (CPMD ionic forces are negated into a nuclear gradient for API symmetry with nwchemc).
+
+.. index:: pair: function; cpmdc_energy
+.. _doxid-cpmd__c__abi__stub_8c_1a6e17756faffc4d181352a5953991f584:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` cpmdc_energy(int n_atoms, const double* positions_ang, const int* atomic_numbers, const void* params_capnp, size_t params_capnp_size_bytes)
+
+Compute total energy only (no gradient allocation).
+
+.. index:: pair: function; cpmdc_energy_forces
+.. _doxid-cpmd__c__abi__stub_8c_1ad653481360bf399295aed47e14cef118:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` cpmdc_energy_forces(int n_atoms, const double* positions_ang, const int* atomic_numbers, const void* params_capnp, size_t params_capnp_size_bytes, double* forces_h_bohr)
+
+Compute energy and nuclear forces (negative gradient, Hartree/Bohr).
+
+.. index:: pair: function; cpmdc_version
+.. _doxid-cpmd__c__abi__stub_8c_1a4d5a0eade3deceabe9f7e48e7a45d430:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	const char* cpmdc_version(void)
+
+Compiled library version string.
+
+.. index:: pair: function; cpmdc_available
+.. _doxid-cpmd__c__abi__stub_8c_1a25f2bc651370d207f2049574e7073e0d:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	int cpmdc_available(void)
+
+1 when the embedded OpenCPMD runtime is available.
+
+.. index:: pair: function; cpmdc_finalize
+.. _doxid-cpmd__c__abi__stub_8c_1afae0c7a27c94036223f7a0cf60488f56:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	void cpmdc_finalize(void)
+
+Finalize an owned embedded CPMD runtime.
+
+.. index:: pair: function; cpmdc_session_create
+.. _doxid-cpmd__c__abi__stub_8c_1a08b6b5b994b9754e6c853d3dd46c7745:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* cpmdc_session_create(const void* params_capnp, size_t params_capnp_size_bytes)
+
+Create a persistent evaluation session from a Cap'n Proto message.
+
+The session owns a copy of the serialized message so callers may release the input buffer after this call returns.
+
+.. index:: pair: function; cpmdc_session_set_params
+.. _doxid-cpmd__c__abi__stub_8c_1a0ffb70752daab4a244e5ffd58eaa6db5:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	int cpmdc_session_set_params(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, const void* params_capnp, size_t params_capnp_size_bytes)
+
+Replace Cap'n Proto parameters before the session accepts topology.
+
+.. index:: pair: function; cpmdc_session_destroy
+.. _doxid-cpmd__c__abi__stub_8c_1a6d07b0b1700b5352f1ce33f396a9f578:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	void cpmdc_session_destroy(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session)
+
+Release a persistent evaluation session.
+
+.. index:: pair: function; cpmdc_session_select_orbitals
+.. _doxid-cpmd__c__abi__stub_8c_1accf0bce90122cb45d3c3c0b6c9c4e801:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	int cpmdc_session_select_orbitals(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, long long key)
+
+Name the calculation the next evaluations of this session belong to.
+
+The engine keeps the converged orbitals per key, so a calculator that evaluates several images or beads in turn starts each SCF from that image's or bead's own previous orbitals. Optional: an engine without the symbol keeps one stored copy.
+
+.. index:: pair: function; cpmdc_session_calculate_forces
+.. _doxid-cpmd__c__abi__stub_8c_1a9f5e4a955e689dcf3e06b52e68b6adb1:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` cpmdc_session_calculate_forces(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, const void* force_input_capnp, size_t force_input_capnp_size_bytes, double* forces_h_bohr, size_t forces_len)
+
+Compute energy and forces for one Cap'n Proto ``ForceInput`` step.
+
+Session keeps persistent ``CPMDParams``; each call supplies geometry. Returned energy/forces use CPMD native units: Hartree and Hartree/Bohr.
+
+.. index:: pair: function; cpmdc_session_calculate_result
+.. _doxid-cpmd__c__abi__stub_8c_1ac63ef923626641269d88b5319f5eed8a:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` cpmdc_session_calculate_result(:ref:`CPMDCSession<doxid-cpmd__c__abi_8h_1a49ff1835247d81d2ea1d2bea854ba239>`* session, const void* force_input_capnp, size_t force_input_capnp_size_bytes, void* potential_result_capnp, size_t potential_result_capnp_capacity_bytes, size_t* potential_result_capnp_size_bytes)
+
+Compute forces for one ``ForceInput`` step and write ``PotentialResult``.
+
+Direct-call socket entry point: method state in the session, geometry in ``ForceInput``, output energy/forces converted to ``ForceInput.energyUnit`` and ``energyUnit / lengthUnit``.
+
+When ``potential_result_capnp_capacity_bytes`` is too small, returns ``ok == 0``, writes the required byte count to ``potential_result_capnp_size_bytes``, and does not evaluate CPMD.
+
+.. index:: pair: function; cpmdc_calculate_result
+.. _doxid-cpmd__c__abi__stub_8c_1a9b206e2d2173eafb39c00977101da25b:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	:ref:`CPMDCResult<doxid-struct_c_p_m_d_c_result>` cpmdc_calculate_result(const void* params_capnp, size_t params_capnp_size_bytes, const void* force_input_capnp, size_t force_input_capnp_size_bytes, void* potential_result_capnp, size_t potential_result_capnp_capacity_bytes, size_t* potential_result_capnp_size_bytes)
+
+One-shot Cap'n Proto entry point (params + ForceInput -> PotentialResult).
+
+Multi-step callers should create one session and call ``:ref:`cpmdc_session_calculate_result() <doxid-cpmd__c__abi_8h_1ac63ef923626641269d88b5319f5eed8a>``` per step.
+
+.. index:: pair: function; cpmdc_potential_result_size_for_force_input
+.. _doxid-cpmd__c__abi__stub_8c_1a50c58b775c95334c2842f3d07c247408:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	size_t cpmdc_potential_result_size_for_force_input(const void* force_input_capnp, size_t force_input_capnp_size_bytes)
+
+Byte count needed for a ``PotentialResult`` for the given ``ForceInput``.
+
+Parses geometry only; does not initialize or evaluate CPMD. Returns 0 when the message is invalid or too large for the C ABI.
+
+.. index:: pair: function; __attribute__
+.. _doxid-engine__c__abi_8h_1a163bd5348c498a95bcc47164f10b4ae6:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	__attribute__((visibility("default"))) const
+
+Create a potential from a Cap'n Proto flat-array message whose root struct is the engine's params arm in Potentials.capnp (UmaParams for the UMA engine). config points at config_len bytes (word-aligned capnp framing as produced by capnp::messageToFlatArray). Returns NULL on failure with a message in errbuf.
+
+Energy + forces. transform (with transform_user) may be NULL; variance may be NULL. Returns 0 on success.
+
+Strided-uniform batched evaluation: nSystems systems sharing one composition (atomicNrs, nAtoms). positions and forces hold 3\*nAtoms\*nSystems doubles with system stride 3\*nAtoms, energies nSystems doubles, variances likewise (may be NULL), boxes 9\*nSystems doubles with system stride 9. The transform is applied per system to the engine's scratch copy. For learning engines this call is also an incorporation boundary. A grouped variant (batches of uniform groups) is a separate symbol, never a flag here.
+
+Monotone model-state counter for engines with internal mutable state. Increments on every refit / hyperparameter change / observation incorporation; host caches keyed on model output are valid only while the value is unchanged. Static engines omit the symbol (equivalent to a counter frozen at 0).
+
+Register host callbacks. The struct is copied; ctx must outlive the potential or a subsequent call replacing it. Learning engines require an oracle before the first evaluation and fail create-time validation without one.
+
+Runtime hint/tunable message: a Cap'n Proto flat-array whose root is the engine's hint arm on the shared Potentials.capnp wire (never a string-keyed channel). Also the host-initiated incorporation boundary for learning engines. The engine validates the resulting configuration as a whole before it takes effect; on failure the previous configuration stays active and errbuf holds the reason.
+
+Writes up to capacity declarations into opts and returns the total count (call with capacity 0 to size). Declarations may change after on_model_update; hosts re-query on that boundary.
+
+.. index:: pair: function; test_cuh2
+.. _doxid-test__cuh2_8f90_1a28fab5a3a8a56075a6254660b9e5903c:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	program test_cuh2()
+
+Physics checks for the CuH2 embedded-atom gather kernel, run from pure Fortran so a failure points at the kernel rather than the bindings.
+
+Checked: translational invariance of the energy, vanishing net force, invariance under a relabelling of the atoms, and agreement between the analytic forces and a central difference of the energy.
+
+The finite-difference check is the acceptance gate for the gather rearrangement. An embedding force attributed to the wrong end of a pair leaves the energy exactly right, keeps the net force at zero, and shows up only here.
+
+The reordering check is the gate for the species dispatch: energies and forces are compared against a run with the atom list reversed, so H no longer occupies the trailing indices.
+
+.. index:: pair: function; cu_slab_with_h2
+.. _doxid-test__cuh2_8f90_1a1502d8d4c3943fc4764b7c301f6d6914:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	subroutine cu_slab_with_h2(integer, intent(in) cells, real(wp), intent(in) a, real(wp), intent(in) gap, real(wp), intent(in) height, real(wp), intent(in) bond, real(wp), dimension(:, :), intent(out), allocatable pos, integer(ip), dimension(:), intent(out), allocatable z, real(wp), dimension(3, 3), intent(out) box)
+
+FCC Cu slab of ``cells`` conventional cells per direction, with a vacuum gap stacked on top and an H2 molecule inside it.
+
+The gap exceeds the 6.1 Angstrom cutoff, so the slab does not see its own periodic image through the vacuum.
+
+.. index:: pair: function; test_eam_al
+.. _doxid-test__eam__al_8f90_1a60b89bc74578824e0c6d3668238fc347:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	program test_eam_al()
+
+Physics checks for the embedded-atom aluminium gather kernel, run from pure Fortran so a failure points at the kernel rather than the bindings.
+
+Checked: the force vanishes on the ideal FCC lattice, the net force vanishes on a rattled periodic cell, the energy is translation invariant, and the analytic forces agree with a central difference of the energy. The finite-difference check is the gate on the gather rearrangement: dropping a neighbour's embedding derivative from ``f_i`` leaves the energy exactly right and the force wrong by order one.
+
+.. index:: pair: function; fcc_lattice
+.. _doxid-test__eam__al_8f90_1a989acedbdceb8dad00b8fd9ae8ef26ab:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	subroutine fcc_lattice(integer, intent(in) cells, real(wp), intent(in) a, real(wp), dimension(:, :), intent(out), allocatable pos, real(wp), dimension(3, 3), intent(out) box)
+
+Face-centred cubic lattice, ``cells`` conventional cells per direction.
+
+.. index:: pair: function; test_edip
+.. _doxid-test__edip_8f90_1aa5fd34e06fc7306cb75bb98c510a0c4a:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	program test_edip()
+
+Physics checks for the EDIP gather kernel, run from pure Fortran so a failure points at the kernel rather than the bindings.
+
+Checked: translational invariance of the energy, vanishing net force, and agreement between the analytic forces and a central difference of the energy. The checks run on a rattled diamond lattice, not the perfect one: at equilibrium every force vanishes by symmetry and the difference check compares zero against zero, which passes whatever the force expression says. Off equilibrium it pins the gather rearrangement, since a mis-attributed coordination or end-atom term breaks the difference check even where the energy stays right.
+
+.. index:: pair: function; diamond_lattice
+.. _doxid-test__edip_8f90_1a885dce18ca0d738c00d100a13babf14a:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	subroutine diamond_lattice(integer, intent(in) cells, real(wp), intent(in) a, real(wp), dimension(:, :), intent(out), allocatable pos, real(wp), dimension(3, 3), intent(out) box)
+
+Diamond-cubic lattice, ``n_side`` conventional cells per direction.
+
+.. index:: pair: function; test_fehe
+.. _doxid-test__fehe_8f90_1a2b385c641400e7a081f0d681b7bcf061:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	program test_fehe()
+
+Physics checks for the Fe-He gather kernel, run from pure Fortran so a failure points at the kernel rather than the bindings.
+
+Checked: translational invariance of the energy, vanishing net force, agreement between the analytic forces and a central difference of the energy, and rejection of an atomic number the potential does not cover. The finite-difference check is the gate: an embedded-atom force splits into a pair part and two embedding parts weighted by ``dF/drho`` at both ends of the pair, and dropping either end leaves the energy correct.
+
+The cell is body-centred iron with two substitutional helium atoms on a nearest-neighbour <111>/2 bond, which puts force into all three pair channels and both density channels at once. Four cells a side keeps the largest cutoff (5.4 A, He-He) below half the box edge (5.71 A), so each pair enters the neighbour table exactly once per direction and the check measures the potential rather than vesin's multiple-image path.
+
+.. index:: pair: function; bcc_lattice
+.. _doxid-test__fehe_8f90_1a29a647b6bf0b7a5b15c70a59969b6f22:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	subroutine bcc_lattice(integer, intent(in) cells, real(wp), intent(in) a, real(wp), dimension(:, :), intent(out), allocatable pos, real(wp), dimension(3, 3), intent(out) box)
+
+Body-centred cubic lattice, ``cells`` conventional cells per direction. Site 1 is the corner of the first cell and site 2 its body centre, so substituting the first two atoms puts helium on a nearest-neighbour bond.
+
+.. index:: pair: function; test_lenosky
+.. _doxid-test__lenosky_8f90_1a388b2cd05b01120677871cf493a3daf3:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	program test_lenosky()
+
+Physics checks for the Lenosky gather kernel, run from pure Fortran so a failure points at the kernel rather than the bindings.
+
+Checked: translational invariance of the energy, vanishing net force, and agreement between the analytic forces and a central difference of the energy. The checks run on a rattled diamond lattice, not the perfect one: at equilibrium every force vanishes by symmetry and the difference check compares zero against zero, which passes whatever the force expression says. Off equilibrium it pins the gather rearrangement, since a mis-attributed embedding or end-atom term breaks the difference check even where the energy stays right.
+
+.. index:: pair: function; diamond_lattice
+.. _doxid-test__lenosky_8f90_1a7fd420ce3c12e57a8cc0f1808ebba426:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	subroutine diamond_lattice(integer, intent(in) cells, real(wp), intent(in) a, real(wp), dimension(:, :), intent(out), allocatable pos, real(wp), dimension(3, 3), intent(out) box)
+
+Diamond-cubic lattice, ``n_side`` conventional cells per direction.
+
+.. index:: pair: function; test_sw_gather
+.. _doxid-test__sw__gather_8f90_1a53b0070bc4a26e93afd55a69b39dce97:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	program test_sw_gather()
+
+Physics checks for the Stillinger-Weber gather kernel, run from pure Fortran so a failure points at the kernel rather than the bindings.
+
+Checked: translational invariance of the energy, vanishing net force, and agreement between the analytic forces and a central difference of the energy. Together these pin the gather rearrangement: a mismatched end-atom term would break the finite-difference check even where the energy stayed right.
+
+.. index:: pair: function; diamond_lattice
+.. _doxid-test__sw__gather_8f90_1a2709841b63e7b2d230f805d4fd70b1d1:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	subroutine diamond_lattice(integer, intent(in) cells, real(wp), intent(in) a, real(wp), dimension(:, :), intent(out), allocatable pos, real(wp), dimension(3, 3), intent(out) box)
+
+Diamond-cubic lattice, ``n_side`` conventional cells per direction.
+
+.. index:: pair: function; test_tersoff
+.. _doxid-test__tersoff_8f90_1a38705175b97a953531215844d2b83845:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	program test_tersoff()
+
+Physics checks for the Tersoff gather kernel, run from pure Fortran so a failure points at the kernel rather than the bindings.
+
+Checked: translational invariance of the energy, vanishing net force, and agreement between the analytic forces and a central difference of the energy. The finite-difference check is the acceptance gate. A bond-order term attributed to the wrong atom leaves the energy exactly right, keeps the net force zero whenever the misattribution is antisymmetric, and shows up only here.
+
+Two configurations carry the checks. The diamond lattice at its experimental constant places every bond inside the inner taper radius, where the cutoff function is flat and its derivative drops out; the expanded lattice places bonds in the taper window so the cutoff derivative enters both the pair term and the coordination sum. Both carry a fixed jitter, because a force that vanishes by symmetry tests nothing.
+
+.. index:: pair: function; diamond_lattice
+.. _doxid-test__tersoff_8f90_1ac8fb63cde1dbd4f0bad5381f020b8f23:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	subroutine diamond_lattice(integer, intent(in) cells, real(wp), intent(in) a, real(wp), dimension(:, :), intent(out), allocatable pos, real(wp), dimension(3, 3), intent(out) box)
+
+Diamond-cubic lattice, ``n_side`` conventional cells per direction.
+
+.. index:: pair: function; test_water_h
+.. _doxid-test__water__h_8f90_1a9144dc60253ade13f3a55258a051a655:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	program test_water_h()
+
+Physics checks for the H-in-water star gather, run from pure Fortran so a failure points at the kernel rather than the bindings.
+
+Checked: translational invariance of the energy, vanishing net force, agreement between the analytic forces and a central difference of the energy, independence of the energy from the order the water sites arrive in, and rejection of atom lists that are not a water plus H system.
+
+The finite-difference check is the one that can fail. Newton's third law holds by construction here (the lone H is handed the negated sum of the legs), so a vanishing net force says nothing about whether the radial derivatives are right; the central difference does.
+
+.. index:: pair: function; water_plus_h
+.. _doxid-test__water__h_8f90_1a5bead4f6e72ad696d3853ad273cc8bbc:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	subroutine water_plus_h(real(wp), dimension(3, natoms), intent(out) pos, integer(ip), dimension(natoms), intent(out) atomic_numbers, real(wp), dimension(3, 3), intent(out) cellv)
+
+Two water molecules and one extra H in a cubic cell, laid out in the order the entry point expects: the hydrogens of every molecule, then the oxygens, then the lone H.
+
+.. index:: pair: function; __attribute__
+.. _doxid-metatomic__c__abi_8h_1ab1c3edb5fb26c2406f212d203a3f76c0:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	__attribute__((visibility("default")))
+
+Energy + forces. Returns 0 on success. variance may be NULL.
+
+.. index:: pair: function; nwchemc_set_params
+.. _doxid-nwchem__c__abi_8h_1a2b19e40d3fa84cd9c0c26d4e61ee1aec:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	int nwchemc_set_params(const void* params_capnp, size_t params_capnp_size_bytes)
+
+Apply sticky method options from an unpacked flat ``NWChemParams`` message.
+
+
+
+.. rubric:: Returns:
+
+0 on success, non-zero if embed unavailable or params are invalid
+
+.. index:: pair: function; nwchemc_energy_gradient
+.. _doxid-nwchem__c__abi_8h_1a9452e5aaf6c8e097d7797f3697fcc00d:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	:ref:`NWChemCResult<doxid-struct_n_w_chem_c_result>` nwchemc_energy_gradient(int n_atoms, const double* positions_ang, const int* atomic_numbers, const void* params_capnp, size_t params_capnp_size_bytes, double* grad_h_bohr)
+
+Energy + nuclear gradient.
+
+
+
+.. rubric:: Parameters:
+
+.. list-table::
+	:widths: 20 80
+
+	*
+		- n_atoms
+
+		- atom count
+
+	*
+		- positions_ang
+
+		- n_atoms\*3 Angstrom, row-major xyz
+
+	*
+		- atomic_numbers
+
+		- n_atoms Z values
+
+	*
+		- params_capnp
+
+		- unpacked flat ``NWChemParams`` message
+
+	*
+		- params_capnp_size_bytes
+
+		- size of params_capnp in bytes
+
+	*
+		- grad_h_bohr
+
+		- out n_atoms\*3 Hartree/Bohr, row-major
+
+.. index:: pair: function; nwchemc_version
+.. _doxid-nwchem__c__abi_8h_1a90abe502c32b33e3bdd7f4415c7a3c6e:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	const char* nwchemc_version(void)
+
+Engine version string (static buffer).
+
+.. index:: pair: function; nwchemc_available
+.. _doxid-nwchem__c__abi_8h_1a85faef1e24ae6c734d0d43e7d498ef53:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	int nwchemc_available(void)
+
+1 if real embed (RGPOT_HAS_NWCHEM), 0 if stub.
+
+.. index:: pair: function; nwchemc_set_params
+.. _doxid-nwchem__c__abi__stub_8c_1a2b19e40d3fa84cd9c0c26d4e61ee1aec:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	int nwchemc_set_params(const void* params_capnp, size_t params_capnp_size_bytes)
+
+Apply sticky method options from an unpacked flat ``NWChemParams`` message.
+
+
+
+.. rubric:: Returns:
+
+0 on success, non-zero if embed unavailable or params are invalid
+
+.. index:: pair: function; nwchemc_energy_gradient
+.. _doxid-nwchem__c__abi__stub_8c_1a9452e5aaf6c8e097d7797f3697fcc00d:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	:ref:`NWChemCResult<doxid-struct_n_w_chem_c_result>` nwchemc_energy_gradient(int n_atoms, const double* positions_ang, const int* atomic_numbers, const void* params_capnp, size_t params_capnp_size_bytes, double* grad_h_bohr)
+
+Energy + nuclear gradient.
+
+
+
+.. rubric:: Parameters:
+
+.. list-table::
+	:widths: 20 80
+
+	*
+		- n_atoms
+
+		- atom count
+
+	*
+		- positions_ang
+
+		- n_atoms\*3 Angstrom, row-major xyz
+
+	*
+		- atomic_numbers
+
+		- n_atoms Z values
+
+	*
+		- params_capnp
+
+		- unpacked flat ``NWChemParams`` message
+
+	*
+		- params_capnp_size_bytes
+
+		- size of params_capnp in bytes
+
+	*
+		- grad_h_bohr
+
+		- out n_atoms\*3 Hartree/Bohr, row-major
+
+.. index:: pair: function; nwchemc_version
+.. _doxid-nwchem__c__abi__stub_8c_1a90abe502c32b33e3bdd7f4415c7a3c6e:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	const char* nwchemc_version(void)
+
+Engine version string (static buffer).
+
+.. index:: pair: function; nwchemc_available
+.. _doxid-nwchem__c__abi__stub_8c_1a85faef1e24ae6c734d0d43e7d498ef53:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	int nwchemc_available(void)
+
+1 if real embed (RGPOT_HAS_NWCHEM), 0 if stub.
+
+.. index:: pair: function; pot_client_init
+.. _doxid-pot__bridge_8cc_1ad254a3ebf2ca0137de55bd82ea1abb42:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	:ref:`PotClient<doxid-struct_pot_client>`* pot_client_init(const char* host, int32_t port)
+
+Initializes the RPC client connection.
+
+Constructs a string-based address from the *host* and *port*, then initializes a new ``capnp::EzRpcClient``. The main capability is cast to the ``Potential`` interface defined in the schema.
+
+.. note::
+
+	Returns ``nullptr`` if the connection cannot be established or if the address is malformed.
+
+.. index:: pair: function; pot_client_free
+.. _doxid-pot__bridge_8cc_1a605cb8b056e3d895be066472fe1c116e:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	void pot_client_free(:ref:`PotClient<doxid-struct_pot_client>`* client)
+
+Frees all resources associated with the client.
+
+Performs a standard ``delete`` on the client pointer. This triggers the ``:ref:`PotClient <doxid-struct_pot_client>``` destructor, which cleans up the ``unique_ptr`` and associated RPC state.
+
+.. index:: pair: function; pot_calculate
+.. _doxid-pot__bridge_8cc_1ab471aef52e0227fbb98588e8366ad646:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	int32_t pot_calculate(:ref:`PotClient<doxid-struct_pot_client>`* client, int32_t natoms, const double* pos, const int32_t* atmnrs, const double* box, double* out_energy, double* out_forces)
+
+Executes a remote potential calculation.
+
+This function performs the following steps:
+
+#. Resets the ``last_error`` buffer.
+
+#. Initializes a calculation request.
+
+#. Maps the input pointers to ``kj::arrayPtr`` views to avoid unnecessary copying before serialization.
+
+#. Waits for the RPC promise to resolve.
+
+#. Validates the size of the returned force array.
+
+#. Copies the results into the provided output buffers.
+
+.. warning::
+
+	The server must return a force array matching *natoms* \* 3. If the sizes do not match, a non-zero error code is returned.
+
+.. index:: pair: function; pot_get_last_error
+.. _doxid-pot__bridge_8cc_1a669a1a1ce89314ebbfec4c91438bd782:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	const char* pot_get_last_error(:ref:`PotClient<doxid-struct_pot_client>`* client)
+
+Retrieves the most recent error message.
+
+Checks if a valid client handle is provided and if the ``last_error`` buffer contains data. If no error is recorded, an empty string is returned.
+
+.. index:: pair: function; pot_client_init
+.. _doxid-pot__bridge_8h_1ad254a3ebf2ca0137de55bd82ea1abb42:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	:ref:`PotClient<doxid-struct_pot_client>`* pot_client_init(const char* host, int32_t port)
+
+Initializes the RPC client connection.
+
+Constructs a string-based address from the *host* and *port*, then initializes a new ``capnp::EzRpcClient``. The main capability is cast to the ``Potential`` interface defined in the schema.
+
+.. note::
+
+	Returns ``nullptr`` if the connection cannot be established or if the address is malformed.
+
+
+
+.. rubric:: Parameters:
+
+.. list-table::
+	:widths: 20 80
+
+	*
+		- host
+
+		- Target server hostname or IP address.
+
+	*
+		- port
+
+		- Network port of the potential server.
+
+
+
+.. rubric:: Returns:
+
+Pointer to the client context or ``NULL`` on failure.
+
+
+
+.. rubric:: See also:
+
+pot_get_last_error
+
+.. index:: pair: function; pot_client_free
+.. _doxid-pot__bridge_8h_1a605cb8b056e3d895be066472fe1c116e:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	void pot_client_free(:ref:`PotClient<doxid-struct_pot_client>`* client)
+
+Frees all resources associated with the client.
+
+Performs a standard ``delete`` on the client pointer. This triggers the ``:ref:`PotClient <doxid-struct_pot_client>``` destructor, which cleans up the ``unique_ptr`` and associated RPC state.
+
+
+
+.. rubric:: Parameters:
+
+.. list-table::
+	:widths: 20 80
+
+	*
+		- client
+
+		- The opaque client handle to release.
+
+
+
+.. rubric:: Returns:
+
+Void.
+
+.. index:: pair: function; pot_calculate
+.. _doxid-pot__bridge_8h_1ab471aef52e0227fbb98588e8366ad646:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	int32_t pot_calculate(:ref:`PotClient<doxid-struct_pot_client>`* client, int32_t natoms, const double* pos, const int32_t* atmnrs, const double* box, double* out_energy, double* out_forces)
+
+Executes a remote potential calculation.
+
+The *client* must be successfully initialized.
+
+This function performs the following steps:
+
+#. Resets the ``last_error`` buffer.
+
+#. Initializes a calculation request.
+
+#. Maps the input pointers to ``kj::arrayPtr`` views to avoid unnecessary copying before serialization.
+
+#. Waits for the RPC promise to resolve.
+
+#. Validates the size of the returned force array.
+
+#. Copies the results into the provided output buffers.
+
+.. warning::
+
+	The server must return a force array matching *natoms* \* 3. If the sizes do not match, a non-zero error code is returned.
+
+
+
+.. rubric:: Parameters:
+
+.. list-table::
+	:widths: 20 80
+
+	*
+		- client
+
+		- The opaque client handle.
+
+	*
+		- natoms
+
+		- Total number of atoms in the system.
+
+	*
+		- pos
+
+		- Array of flattened atomic coordinates.
+
+	*
+		- atmnrs
+
+		- Array of atomic numbers.
+
+	*
+		- box
+
+		- Simulation cell vectors in row-major order.
+
+	*
+		- out_energy
+
+		- Pointer to store the calculated energy.
+
+	*
+		- out_forces
+
+		- Buffer to store the calculated forces.
+
+
+
+.. rubric:: Returns:
+
+0 on success, non-zero on failure.
+
+.. index:: pair: function; pot_get_last_error
+.. _doxid-pot__bridge_8h_1a669a1a1ce89314ebbfec4c91438bd782:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	const char* pot_get_last_error(:ref:`PotClient<doxid-struct_pot_client>`* client)
+
+Retrieves the most recent error message.
+
+Checks if a valid client handle is provided and if the ``last_error`` buffer contains data. If no error is recorded, an empty string is returned.
+
+
+
+.. rubric:: Parameters:
+
+.. list-table::
+	:widths: 20 80
+
+	*
+		- client
+
+		- The opaque client handle.
+
+
+
+.. rubric:: Returns:
+
+String containing the error description.
+
+.. index:: pair: function; runServer
+.. _doxid-server_8cpp_1a46b7d52e9feae7b71cb54690fd608c99:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	int runServer(int argc, char* argv[])
+
+The main entry point handles command-line arguments to specify the network port and the potential type. It instantiates the requested physics engine and blocks until the server is terminated.
+
+
+
+.. _doxid-server_8cpp_1autotoc_md21:
+
+Usage
+~~~~~
+
+````./potserv <port> <PotentialType>
+
+
+
+
+
+.. rubric:: Parameters:
+
+.. list-table::
+	:widths: 20 80
+
+	*
+		- argc
+
+		- Argument count.
+
+	*
+		- argv
+
+		- Argument vector.
+
+
+
+.. rubric:: Returns:
+
+0 on success, 1 on initialization failure.
+
+.. index:: pair: function; __attribute__
+.. _doxid-xtb__c__abi_8h_1aed6dec1342c11226fbf6d9f0d23fc168:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	__attribute__((visibility("default")))
+
+Energy + forces. Returns 0 on success. variance may be NULL.
+
+Macros
+------
+
+.. index:: pair: define; POT_BRIDGE_API
+.. _doxid-pot__bridge_8h_1a30ca0aa10367d7a1679284a7ed9969e4:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	#define POT_BRIDGE_API
+
+C API for the RPC potential client bridge.
+
+This header provides a C-compatible interface to the distributed potential calculation client, allowing integration with Fortran or other languages with a C interface, e.g. Julia.
+
+.. index:: pair: define; RGPOT_ENGINE_GPR_GATE_MAGIC
+.. _doxid-engine__c__abi_8h_1a3b2742f085d2fcaeedae33b380a6dc73:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	#define RGPOT_ENGINE_GPR_GATE_MAGIC
+
+Gate settings for a learning engine, passed as the config blob.
+
+INTERIM. The config arm is specified as a Cap'n Proto message and becomes GprParams once Potentials.capnp carries a nested PotentialSpec (rgpot-b7zw). Until then a learning engine has no way to be configured at all, which leaves certifyBelowForce at zero and so leaves a driver's convergence claim unbacked by ground truth the one guarantee such an engine exists to provide. A fixed-layout struct with a magic word closes that hole without pretending to be capnp: an engine dispatches on the magic, so the capnp message can replace it later without either side guessing which it received.
+
+.. index:: pair: define; RGPOT_ROCKSDB_UNIQUE_PTR_OPEN
+.. _doxid-_potential_cache_8hpp_1a4d2e3dd07b69975ea6e7a022076e0a4b:
+
+.. ref-code-block:: cpp
+	:class: doxyrest-title-code-block
+
+	#define RGPOT_ROCKSDB_UNIQUE_PTR_OPEN
+
+Header file for the PotentialCache class.
+
+This file defines the caching mechanism for the rgpot library, utilizing RocksDB to store and retrieve potential energy and force calculations.
+
