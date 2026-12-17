@@ -3,6 +3,7 @@
 // wrapper.so does not need an executable stack (Elja inductor output
 // on a kernel that refuses mprotect(PROT_EXEC) on the stack).
 
+#include <cstddef>
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
@@ -287,6 +288,46 @@ inline std::vector<uint8_t> read_all(const std::string &path) {
 #endif
 }
 
+#ifdef _WIN32
+// FileRenameInfoEx is 22. REPLACE_IF_EXISTS | POSIX_SEMANTICS lets a
+// publisher replace a file that readers still have open.
+inline bool publish_over_open_file(const std::wstring &from,
+                                   const std::wstring &to, DWORD &error_out) {
+  HANDLE source = CreateFileW(
+      from.c_str(), DELETE | SYNCHRONIZE,
+      FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr,
+      OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+  if (source == INVALID_HANDLE_VALUE) {
+    error_out = GetLastError();
+    return false;
+  }
+  struct RenameEx {
+    DWORD flags;
+    HANDLE root;
+    DWORD name_bytes;
+    wchar_t name[1];
+  };
+  static_assert(sizeof(void *) != 8 || offsetof(RenameEx, root) == 8);
+  static_assert(sizeof(void *) != 8 || offsetof(RenameEx, name_bytes) == 16);
+  static_assert(sizeof(void *) != 8 || offsetof(RenameEx, name) == 20);
+  const size_t bytes =
+      offsetof(RenameEx, name) + (to.size() + 1) * sizeof(wchar_t);
+  std::vector<unsigned char> raw(bytes);
+  auto *info = reinterpret_cast<RenameEx *>(raw.data());
+  info->flags = 0x1u | 0x2u;
+  info->root = nullptr;
+  info->name_bytes = static_cast<DWORD>(to.size() * sizeof(wchar_t));
+  std::memcpy(info->name, to.data(), to.size() * sizeof(wchar_t));
+  info->name[to.size()] = L'\0';
+  const BOOL ok = SetFileInformationByHandle(
+      source, static_cast<FILE_INFO_BY_HANDLE_CLASS>(22), raw.data(),
+      static_cast<DWORD>(raw.size()));
+  error_out = ok ? ERROR_SUCCESS : GetLastError();
+  CloseHandle(source);
+  return ok == TRUE;
+}
+#endif
+
 inline void write_all(const std::string &path,
                       const std::vector<uint8_t> &buf) {
   namespace fs = std::filesystem;
@@ -329,15 +370,40 @@ inline void write_all(const std::string &path,
       throw std::runtime_error("UmaPot: cannot close " + tmp);
   }
 #ifdef _WIN32
-  // std::filesystem::rename refuses to replace an existing file on
-  // Windows, and an open reader without share-delete returns access denied.
-  const std::wstring from = std::filesystem::path(tmp).wstring();
-  const std::wstring to = std::filesystem::path(path).wstring();
-  if (!MoveFileExW(from.c_str(), to.c_str(),
-                   MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH))
+  // MoveFileExW(MOVEFILE_REPLACE_EXISTING) returns ERROR_ACCESS_DENIED
+  // while a share-delete reader still holds the destination. Rename the
+  // finished file over that name with POSIX semantics so those readers
+  // keep the previous bytes and the path points at this publication.
+  if (std::filesystem::is_directory(path))
+    throw std::runtime_error("UmaPot: cannot publish " + path +
+                             ": path is a directory");
+  const std::wstring from = std::filesystem::absolute(tmp).wstring();
+  const std::wstring to = std::filesystem::absolute(path).wstring();
+  DWORD error = ERROR_SUCCESS;
+  bool published = false;
+  for (int attempt = 0; attempt < 40 && !published; ++attempt) {
+    if (MoveFileExW(from.c_str(), to.c_str(),
+                    MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) {
+      published = true;
+      break;
+    }
+    error = GetLastError();
+    if (error == ERROR_ACCESS_DENIED || error == ERROR_SHARING_VIOLATION) {
+      DWORD rename_error = error;
+      if (publish_over_open_file(from, to, rename_error)) {
+        published = true;
+        break;
+      }
+      error = rename_error;
+    }
+    if (error != ERROR_ACCESS_DENIED && error != ERROR_SHARING_VIOLATION)
+      break;
+    Sleep(static_cast<DWORD>(1 + attempt));
+  }
+  if (!published)
     throw std::runtime_error(
         "UmaPot: cannot publish " + path + ": " +
-        std::system_category().message(static_cast<int>(GetLastError())));
+        std::system_category().message(static_cast<int>(error)));
 #else
   std::error_code ec;
   std::filesystem::rename(tmp, path, ec);
